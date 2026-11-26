@@ -28,19 +28,19 @@
       <nodes>
        <element key="993b956b-fd94-4252-ab81-aa93aea27634" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
         <value guid="993b956b-fd94-4252-ab81-aa93aea27634" objectGUID="">
-         <pos x="0" y="0"/>
+         <pos x="-32" y="-33"/>
          <signalId domain="Env" guid="a9279137-7c66-491d-b9a0-8752c24c8979"/>
         </value>
        </element>
        <element key="7a9e4526-3d0a-4bcb-aed6-f99308770f16" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
         <value guid="7a9e4526-3d0a-4bcb-aed6-f99308770f16" objectGUID="">
-         <pos x="0" y="100"/>
+         <pos x="-31" y="107"/>
          <signalId domain="Env" guid="52ad5add-7781-429b-b4a9-0cb6c905e353"/>
         </value>
        </element>
        <element key="c5e6d343-ccee-4cd5-a766-3af887ecb3b6" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
         <value guid="c5e6d343-ccee-4cd5-a766-3af887ecb3b6" objectGUID="">
-         <pos x="0" y="200"/>
+         <pos x="-31" y="247"/>
          <signalId domain="Env" guid="b2561caa-0753-458b-a91f-e8e38b0f0cdf"/>
         </value>
        </element>
@@ -68,7 +68,7 @@
     <children />
    </element>
    <element elementType="ComponentInstance" guid="43e62a32-b333-460d-bc09-1e4c0224ecd6" name="Network Helper" Schematyc::EMPEnv="clientserver" accessor="Public" typeGUID="b65f8780-fd47-49d7-ad6f-02df006f322a">
-    <properties />
+    <properties Networked="true"/>
     <extensions />
     <children />
    </element>
