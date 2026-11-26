@@ -377,6 +377,8 @@ protected:
 	bool m_PostReviveReady = false;
 	int flyMode = 0;
 
+	EntityId m_pVehicleEntity;
+
 	/*float fromValue = 0.0f;
 	float toValue = 100.0f;
 

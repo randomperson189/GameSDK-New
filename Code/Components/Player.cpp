@@ -843,20 +843,31 @@ void CPlayerComponent::UpdateLookDirectionRequest(float frameTime)
 	//if (m_mouseDeltaRotation.IsEquivalent(ZERO, MOUSE_DELTA_TRESHOLD))
 		//return;
 
-	// Start with updating look orientation from the latest input
-	Ang3 ypr = CCamera::CreateAnglesYPR(Matrix33(m_lookOrientation));
+	// Apply yaw around world up
+	Quat yawRotation = Quat::CreateRotationAA(m_mouseDeltaRotation.x * m_rotationSpeed, Vec3(0, 0, 1));
+	m_lookOrientation = yawRotation * m_lookOrientation;
 
-	// Yaw
-	ypr.x += m_mouseDeltaRotation.x * m_rotationSpeed;
+	// Calculate current pitch
+	Vec3 forward = m_lookOrientation.GetColumn1();
 
-	// Pitch
-	// TODO: Perform soft clamp here instead of hard wall, should reduce rot speed in this direction when close to limit.
-	ypr.y = CLAMP(ypr.y + m_mouseDeltaRotation.y * m_rotationSpeed, m_rotationLimitsMinPitch, m_rotationLimitsMaxPitch);
+	float currentPitch = asin(clamp_tpl(forward.z, -1.0f, 1.0f));
 
-	// Roll (skip)
-	ypr.z = 0;
+	// Calculate requested pitch
+	float newPitch = currentPitch + m_mouseDeltaRotation.y * m_rotationSpeed;
 
-	m_lookOrientation = Quat(CCamera::CreateOrientationYPR(ypr));
+	// Clamp pitch
+	newPitch = clamp_tpl(newPitch, m_rotationLimitsMinPitch, m_rotationLimitsMaxPitch);
+
+	// Calculate permitted pitch rotation
+	float pitchDelta = newPitch - currentPitch;
+
+	// Apply pitch around camera right
+	Vec3 right = m_lookOrientation.GetColumn0();
+	Quat pitchRotation = Quat::CreateRotationAA(pitchDelta, right);
+
+	m_lookOrientation = pitchRotation * m_lookOrientation;
+
+	m_lookOrientation.Normalize();
 
 	// Reset the mouse delta accumulator every frame
 	m_mouseDeltaRotation = ZERO;
@@ -958,10 +969,10 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 	// Start with getting look orientation from the latest input
 	Ang3 ypr = CCamera::CreateAnglesYPR(Matrix33(m_lookOrientation));
 
-	if (!IsRagdoll())
+	/*if (!IsRagdoll())
 	{
 		ypr.z = 0;
-	}
+	}*/
 
 	// Lerp the current base height
 	// TODO: Simplify this to prevent duplicate code
