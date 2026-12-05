@@ -1,5 +1,5 @@
 #include "StdAfx.h"
-#include "LipSyncComponent.h"
+#include "LipSync.h"
 
 #include <CryAnimation/IFacialAnimation.h>
 #include <CryCore/StaticInstanceList.h>
@@ -68,14 +68,6 @@ namespace
     }
 
     CRY_STATIC_AUTO_REGISTER_FUNCTION(&RegisterLipSyncComponent);
-}
-
-void CLipSyncComponent::ReflectType(Schematyc::CTypeDesc<CLipSyncComponent>& desc)
-{
-    desc.SetGUID("{A1B2C3D4-E5F6-47A8-9B0C-1D2E3F4A5B6C}"_cry_guid);
-    desc.SetEditorCategory("AI");
-    desc.SetLabel("Lip Sync Component (Rhubarb)");
-    desc.SetDescription("Drives CC3 morph targets based on Rhubarb Lip Sync JSON data.");
 }
 
 void CLipSyncComponent::Initialize()

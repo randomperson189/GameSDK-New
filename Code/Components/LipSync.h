@@ -35,7 +35,13 @@ public:
     virtual ~CLipSyncComponent() = default;
 
     // IEntityComponent overrides
-    static void ReflectType(Schematyc::CTypeDesc<CLipSyncComponent>& desc);
+	static void ReflectType(Schematyc::CTypeDesc<CLipSyncComponent>& desc)
+	{
+		desc.SetGUID("{A1B2C3D4-E5F6-47A8-9B0C-1D2E3F4A5B6C}"_cry_guid);
+		desc.SetEditorCategory("AI");
+		desc.SetLabel("Lip Sync Component (Rhubarb)");
+		desc.SetDescription("Drives CC3 morph targets based on Rhubarb Lip Sync JSON data.");
+	}
     virtual void Initialize() override;
     virtual Cry::Entity::EventFlags GetEventMask() const override;
     virtual void ProcessEvent(const SEntityEvent& event) override;

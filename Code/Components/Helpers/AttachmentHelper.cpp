@@ -7,6 +7,7 @@
 #include <CrySchematyc/Env/IEnvRegistrar.h>
 
 #include <DefaultComponents/Geometry/AdvancedAnimationComponent.h>
+#include <DefaultComponents/Geometry/AnimatedMeshComponent.h>
 
 namespace
 {
@@ -19,7 +20,7 @@ namespace
 			{
 				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CAttachmentHelperComponent::CreateEntityAttachment, "{A6A098D7-151B-46C9-A83D-D5D20580FA6A}"_cry_guid, "AttachEntity");
 				pFunction->BindInput(1, 'tgte', "Target", "Target Entity to find");
-				pFunction->BindInput(2, 'aci', "Anim Component Index", "Index of the Animation Component to use", 0);
+				pFunction->BindInput(2, 'aci', "Anim Component Name", "Name of the Animation Component to use");
 				pFunction->BindInput(3, 'atcn', "Attachment Name", "Name of the attachment to find in the Animation Component");
 				pFunction->BindInput(4, 'scl', "Scale", "Scale of the attached entity", Vec3(1.f, 1.f, 1.f));
 				componentScope.Register(pFunction);
@@ -80,39 +81,66 @@ void CAttachmentHelperComponent::Initialize()
 {
 }
 
-void CAttachmentHelperComponent::CreateEntityAttachment(Schematyc::ExplicitEntityId id, int animComponentIndex, Schematyc::CSharedString attachmentName, Vec3 scale)
+void CAttachmentHelperComponent::CreateEntityAttachment(Schematyc::ExplicitEntityId id, Schematyc::CSharedString animComponentName, Schematyc::CSharedString attachmentName, Vec3 scale)
 {
 	if (gEnv->pEntitySystem->GetEntity(static_cast<EntityId>(id)) == nullptr)
 		return;
 
-	// Array to store all components of this type
-	DynArray<IEntityComponent*> components;
-	m_pEntity->GetComponentsByTypeId(animComponentGUID, components);
-
-	if (Cry::DefaultComponents::CAdvancedAnimationComponent* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(components[animComponentIndex]))
+	m_pEntity->VisitComponents([&](IEntityComponent* pComponent)
 	{
-		if (ICharacterInstance* pCharInstance = animationComponent->GetCharacter())
+		if (pComponent && strcmp(pComponent->GetName(), animComponentName.c_str()) == 0)
 		{
-			if (IAttachmentManager* pAttachmentMgr = pCharInstance->GetIAttachmentManager())
+			// Check if advanced animation component first
+			if (pComponent->GetClassDesc().GetGUID() == "{1ADE6AA3-79F6-48F2-9D61-913BF88573E6}"_cry_guid)
 			{
-				if (IAttachment* pAttachment = pAttachmentMgr->GetInterfaceByName(attachmentName.c_str()))
+				if (auto* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(pComponent))
 				{
-					CEntityAttachment* pEntityAttachment = new CEntityAttachment();
-					pEntityAttachment->SetEntityId(static_cast<EntityId>(id));
-					pEntityAttachment->SetScale(scale);
+					if (ICharacterInstance* pCharInstance = animationComponent->GetCharacter())
+					{
+						if (IAttachmentManager* pAttachmentMgr = pCharInstance->GetIAttachmentManager())
+						{
+							if (IAttachment* pAttachment = pAttachmentMgr->GetInterfaceByName(attachmentName.c_str()))
+							{
+								CEntityAttachment* pEntityAttachment = new CEntityAttachment();
+								pEntityAttachment->SetEntityId(static_cast<EntityId>(id));
+								pEntityAttachment->SetScale(scale);
 
-					pAttachment->AddBinding(pEntityAttachment);
+								pAttachment->AddBinding(pEntityAttachment);
+							}
+						}
+					}
+				}
+			}
+			// Now check if it's animated mesh component
+			else if (pComponent->GetClassDesc().GetGUID() == "{5F543092-53EA-46D7-9376-266E778317D7}"_cry_guid)
+			{
+				if (auto* animationComponent = static_cast<Cry::DefaultComponents::CAnimatedMeshComponent*>(pComponent))
+				{
+					if (ICharacterInstance* pCharInstance = m_pEntity->GetCharacter(pComponent->GetEntitySlotId()))
+					{
+						if (IAttachmentManager* pAttachmentMgr = pCharInstance->GetIAttachmentManager())
+						{
+							if (IAttachment* pAttachment = pAttachmentMgr->GetInterfaceByName(attachmentName.c_str()))
+							{
+								CEntityAttachment* pEntityAttachment = new CEntityAttachment();
+								pEntityAttachment->SetEntityId(static_cast<EntityId>(id));
+								pEntityAttachment->SetScale(scale);
+
+								pAttachment->AddBinding(pEntityAttachment);
+							}
+						}
+					}
 				}
 			}
 		}
-	}
+	});
 }
 
 void CAttachmentHelperComponent::CreateSkinAttachment(Schematyc::SkinName skinFile, int animComponentIndex, Schematyc::CSharedString attachmentName)
 {
 	// Array to store all components of this type
 	DynArray<IEntityComponent*> components;
-	m_pEntity->GetComponentsByTypeId(animComponentGUID, components);
+	m_pEntity->GetComponentsByTypeId(advancedAnimComponentGUID, components);
 
 	if (Cry::DefaultComponents::CAdvancedAnimationComponent* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(components[animComponentIndex]))
 	{
@@ -138,7 +166,7 @@ void CAttachmentHelperComponent::RemoveAttachment(int animComponentIndex, Schema
 {
 	// Array to store all components of this type
 	DynArray<IEntityComponent*> components;
-	m_pEntity->GetComponentsByTypeId(animComponentGUID, components);
+	m_pEntity->GetComponentsByTypeId(advancedAnimComponentGUID, components);
 
 	if (Cry::DefaultComponents::CAdvancedAnimationComponent* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(components[animComponentIndex]))
 	{
@@ -159,7 +187,7 @@ void CAttachmentHelperComponent::SetAttachmentHidden(int animComponentIndex, Sch
 {
 	// Array to store all components of this type
 	DynArray<IEntityComponent*> components;
-	m_pEntity->GetComponentsByTypeId(animComponentGUID, components);
+	m_pEntity->GetComponentsByTypeId(advancedAnimComponentGUID, components);
 
 	if (Cry::DefaultComponents::CAdvancedAnimationComponent* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(components[animComponentIndex]))
 	{
@@ -180,7 +208,7 @@ void CAttachmentHelperComponent::SetAttachmentHiddenShadow(int animComponentInde
 {
 	// Array to store all components of this type
 	DynArray<IEntityComponent*> components;
-	m_pEntity->GetComponentsByTypeId(animComponentGUID, components);
+	m_pEntity->GetComponentsByTypeId(advancedAnimComponentGUID, components);
 
 	if (Cry::DefaultComponents::CAdvancedAnimationComponent* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(components[animComponentIndex]))
 	{
@@ -201,7 +229,7 @@ CryTransform::CTransform CAttachmentHelperComponent::GetAttachmentTransform(int 
 {
 	// Array to store all components of this type
 	DynArray<IEntityComponent*> components;
-	m_pEntity->GetComponentsByTypeId(animComponentGUID, components);
+	m_pEntity->GetComponentsByTypeId(advancedAnimComponentGUID, components);
 
 	if (Cry::DefaultComponents::CAdvancedAnimationComponent* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(components[animComponentIndex]))
 	{

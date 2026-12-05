@@ -28,7 +28,7 @@ public:
 	}
 	// ~IEntityComponent
 
-	void CreateEntityAttachment(Schematyc::ExplicitEntityId id, int animComponentIndex, Schematyc::CSharedString attachmentName, Vec3 scale = Vec3(1.f, 1.f, 1.f));
+	void CreateEntityAttachment(Schematyc::ExplicitEntityId id, Schematyc::CSharedString animComponentName, Schematyc::CSharedString attachmentName, Vec3 scale = Vec3(1.f, 1.f, 1.f));
 	void CreateSkinAttachment(Schematyc::SkinName characterFile, int animComponentIndex, Schematyc::CSharedString attachmentName);
 	void RemoveAttachment(int animComponentIndex, Schematyc::CSharedString attachmentName);
 
@@ -40,5 +40,5 @@ public:
 protected:
 	// Define the animation component's interface ID (from ReflectType)
 	// TODO: Find a better way to get the GUID directly, just in case it changes
-	const CryInterfaceID animComponentGUID = "{3CD5DDC5-EE15-437F-A997-79C2391537FE}"_cry_guid;
+	const CryInterfaceID advancedAnimComponentGUID = "{3CD5DDC5-EE15-437F-A997-79C2391537FE}"_cry_guid;
 };
