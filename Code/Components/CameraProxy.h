@@ -33,8 +33,8 @@ public:
 	{
 		desc.SetGUID("{5403106F-EC17-43CB-B443-665B156F90B5}"_cry_guid);
 		desc.SetEditorCategory("Game");
-		desc.SetLabel("Camera Proxy");
-		desc.SetDescription("Camera Proxy Component");
+		desc.SetLabel("Camera Proxy System");
+		desc.SetDescription("Camera Proxy System for making Camera Components work with CryAction's ViewSystem");
 		desc.SetComponentFlags({ IEntityComponent::EFlags::Singleton });
 	}
 
