@@ -62,7 +62,12 @@ namespace
 				componentScope.Register(pFunction);
 			}
 			{
-				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::SetRotationSpeed, "{67AB2303-58D1-4339-9635-341AB555B5C7}"_cry_guid, "SetRotationSpeed");
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::SetRotationSpeedMouse, "{67AB2303-58D1-4339-9635-341AB555B5C7}"_cry_guid, "SetRotationSpeedMouse");
+				pFunction->BindInput(1, 'rspd', "Rotation Speed", "Rotation Speed");
+				componentScope.Register(pFunction);
+			}
+			{
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::SetRotationSpeedController, "{FBCEC922-5F6E-449A-9E1C-48F1748363AB}"_cry_guid, "SetRotationSpeedController");
 				pFunction->BindInput(1, 'rspd', "Rotation Speed", "Rotation Speed");
 				componentScope.Register(pFunction);
 			}
@@ -186,7 +191,12 @@ namespace
 				componentScope.Register(pFunction);
 			}
 			{
-				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::GetRotationSpeed, "{14867DF0-505C-4712-9DC1-17F1FD4C7CFF}"_cry_guid, "GetRotationSpeed");
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::GetRotationSpeedMouse, "{14867DF0-505C-4712-9DC1-17F1FD4C7CFF}"_cry_guid, "GetRotationSpeedMouse");
+				pFunction->BindOutput(0, 'rspd', "Rotation Speed", "Rotation Speed");
+				componentScope.Register(pFunction);
+			}
+			{
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::GetRotationSpeedController, "{C3305B3F-E127-4FF2-A781-549E627526AC}"_cry_guid, "GetRotationSpeedController");
 				pFunction->BindOutput(0, 'rspd', "Rotation Speed", "Rotation Speed");
 				componentScope.Register(pFunction);
 			}
@@ -320,17 +330,23 @@ void CPlayerComponent::InitializeLocalPlayer()
 	m_pInputComponent->RegisterAction("player", "moveback", [this](int activationMode, float value) {m_movementDelta.y = -value; HandleInputFlagChange(EInputFlag::MoveBack, (EActionActivationMode)activationMode); if (activationMode == eAAM_OnPress || activationMode == eAAM_OnRelease) { UpdateMovementRequest(0); }});
 	m_pInputComponent->BindAction("player", "moveback", eAID_KeyboardMouse, eKI_S);
 
-	m_pInputComponent->RegisterAction("player", "controllermove_x", [this](int activationMode, float value) {m_movementDelta.x = value; HandleInputFlagChange(EInputFlag::MoveLeft, (EActionActivationMode)activationMode); });
-	m_pInputComponent->BindAction("player", "controllermove_x", eAID_XboxPad, eKI_XI_ThumbLX);
+	m_pInputComponent->RegisterAction("player", "controller_move_x", [this](int activationMode, float value) {m_movementDelta.x = value; HandleInputFlagChange(EInputFlag::MoveLeft, (EActionActivationMode)activationMode);  if (m_movementDelta.x == 0 && m_movementDelta.y == 0) { isHeld = false; } if (!isHeld && (m_movementDelta.x > 0 || m_movementDelta.y < 0)) { UpdateMovementRequest(0); isHeld = true; } });
+	m_pInputComponent->BindAction("player", "controller_move_x", eAID_XboxPad, eKI_XI_ThumbLX);
 
-	m_pInputComponent->RegisterAction("player", "controllermove_y", [this](int activationMode, float value) {m_movementDelta.y = value; HandleInputFlagChange(EInputFlag::MoveForward, (EActionActivationMode)activationMode); });
-	m_pInputComponent->BindAction("player", "controllermove_y", eAID_XboxPad, eKI_XI_ThumbLY);
+	m_pInputComponent->RegisterAction("player", "controller_move_y", [this](int activationMode, float value) {m_movementDelta.y = value; HandleInputFlagChange(EInputFlag::MoveForward, (EActionActivationMode)activationMode); if (m_movementDelta.x == 0 && m_movementDelta.y == 0) { isHeld = false; } if (!isHeld && (m_movementDelta.y > 0 || m_movementDelta.y < 0)) { UpdateMovementRequest(0); isHeld = true; } });
+	m_pInputComponent->BindAction("player", "controller_move_y", eAID_XboxPad, eKI_XI_ThumbLY);
 
 	m_pInputComponent->RegisterAction("player", "mouse_rotateyaw", [this](int activationMode, float value) { m_mouseDeltaRotation.x -= value; HandleInputFlagChange(EInputFlag::MouseMoved, (EActionActivationMode)activationMode); });
 	m_pInputComponent->BindAction("player", "mouse_rotateyaw", eAID_KeyboardMouse, EKeyId::eKI_MouseX);
 
 	m_pInputComponent->RegisterAction("player", "mouse_rotatepitch", [this](int activationMode, float value) { m_mouseDeltaRotation.y -= value; HandleInputFlagChange(EInputFlag::MouseMoved, (EActionActivationMode)activationMode); });
 	m_pInputComponent->BindAction("player", "mouse_rotatepitch", eAID_KeyboardMouse, EKeyId::eKI_MouseY);
+
+	m_pInputComponent->RegisterAction("player", "controller_rotateyaw", [this](int activationMode, float value) { m_controllerDeltaRotation.x = -value; HandleInputFlagChange(EInputFlag::MouseMoved, (EActionActivationMode)activationMode); });
+	m_pInputComponent->BindAction("player", "controller_rotateyaw", eAID_XboxPad, EKeyId::eKI_XI_ThumbRX);
+
+	m_pInputComponent->RegisterAction("player", "controller_rotatepitch", [this](int activationMode, float value) { m_controllerDeltaRotation.y = value; HandleInputFlagChange(EInputFlag::MouseMoved, (EActionActivationMode)activationMode); });
+	m_pInputComponent->BindAction("player", "controller_rotatepitch", eAID_XboxPad, EKeyId::eKI_XI_ThumbRY);
 
 	m_pInputComponent->RegisterAction("player", "toggleperspective", [this](int activationMode, float value) 
 	{
@@ -819,14 +835,14 @@ void CPlayerComponent::UpdateLookDirectionRequest(float frameTime)
 	//m_mouseDeltaRotation = m_mouseDeltaSmoothingFilter.Push(m_mouseDeltaRotation).Get();
 
 	// Update angular velocity metrics
-	m_horizontalAngularVelocity = (m_mouseDeltaRotation.x * m_rotationSpeed) / frameTime;
+	m_horizontalAngularVelocity = ((m_mouseDeltaRotation.x * m_rotationSpeedMouse) + m_controllerDeltaRotation.x * m_rotationSpeedController) / frameTime;
 	m_averagedHorizontalAngularVelocity.Push(m_horizontalAngularVelocity);
 
 	//if (m_mouseDeltaRotation.IsEquivalent(ZERO, MOUSE_DELTA_TRESHOLD))
 		//return;
 
 	// Apply yaw around world up
-	Quat yawRotation = Quat::CreateRotationAA(m_mouseDeltaRotation.x * m_rotationSpeed, Vec3(0, 0, 1));
+	Quat yawRotation = Quat::CreateRotationAA((m_mouseDeltaRotation.x * m_rotationSpeedMouse) + (m_controllerDeltaRotation.x * m_rotationSpeedController * frameTime), Vec3(0, 0, 1));
 	m_lookOrientation = yawRotation * m_lookOrientation;
 
 	// Calculate current pitch
@@ -835,7 +851,7 @@ void CPlayerComponent::UpdateLookDirectionRequest(float frameTime)
 	float currentPitch = asin(clamp_tpl(forward.z, -1.0f, 1.0f));
 
 	// Calculate requested pitch
-	float newPitch = currentPitch + m_mouseDeltaRotation.y * m_rotationSpeed;
+	float newPitch = currentPitch + ((m_mouseDeltaRotation.y * m_rotationSpeedMouse) + (m_controllerDeltaRotation.y * m_rotationSpeedController * frameTime));
 
 	// Clamp pitch
 	newPitch = clamp_tpl(newPitch, m_rotationLimitsMinPitch, m_rotationLimitsMaxPitch);

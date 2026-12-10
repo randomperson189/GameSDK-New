@@ -62,11 +62,6 @@
      </element>
     </children>
    </element>
-   <element elementType="ComponentInstance" guid="2fc43da1-c93e-4bbb-800c-b8f0f13f0cdd" name="CBulletComponent" Schematyc::EMPEnv="clientserver" accessor="Private" typeGUID="9062e410-ef72-4f51-b9e4-cb83c1cd3957">
-    <properties />
-    <extensions />
-    <children />
-   </element>
   </children>
  </root>
 </CrySchematyc>

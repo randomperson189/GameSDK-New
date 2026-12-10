@@ -194,7 +194,8 @@ public:
 		desc.AddMember(&CPlayerComponent::m_moveSpeedCrouching, 'mspc', "MoveSpeedCrouching", "Move Speed Crouching", "Speed of the player when crouching", 2.0f);
 		desc.AddMember(&CPlayerComponent::m_moveSpeedSprinting, 'msps', "MoveSpeedSprinting", "Move Speed Sprinting", "Speed of the player when sprinting", 8.44f);
 
-		desc.AddMember(&CPlayerComponent::m_rotationSpeed, 'rspd', "RotationSpeed", "Rotation Speed", "Speed at which the player rotates", 0.002f);
+		desc.AddMember(&CPlayerComponent::m_rotationSpeedMouse, 'rspm', "RotationSpeedMouse", "Rotation Speed Mouse", "Speed at which the player rotates with mouse", 0.002f);
+		desc.AddMember(&CPlayerComponent::m_rotationSpeedController, 'rspc', "RotationSpeedController", "Rotation Speed Controller", "Speed at which the player rotates with controller", 3.0f);
 		desc.AddMember(&CPlayerComponent::m_rotationLimitsMinPitch, 'minp', "RotationLimitsMinPitch", "Rotation Limits Min Pitch", "Minimum rotation pitch limit", -0.84f);
 		desc.AddMember(&CPlayerComponent::m_rotationLimitsMaxPitch, 'maxp', "RotationLimitsMaxPitch", "Rotation Limits Max Pitch", "Maximum rotation pitch limit", 1.5f);
 
@@ -301,9 +302,11 @@ protected:
 
 	CEnumFlags<EInputFlag> m_inputFlags;
 	Vec2 m_mouseDeltaRotation;
+	Vec2 m_controllerDeltaRotation;
 	MovingAverage<Vec2, 10> m_mouseDeltaSmoothingFilter;
 
-	float m_rotationSpeed = 0.002f;
+	float m_rotationSpeedMouse = 0.002f;
+	float m_rotationSpeedController = 3.0f;
 	float m_rotationLimitsMinPitch = -0.84f;
 	float m_rotationLimitsMaxPitch = 1.5f;
 
@@ -364,6 +367,7 @@ protected:
 	float m_moveSpeedCrouching = 2.0f;
 	float m_moveSpeedSprinting = 8.44f;
 	Vec2 m_movementDelta = ZERO;
+	bool isHeld = false;
 
 	EntityId m_pActiveWeapon;
 	Schematyc::EntityClassName m_defaultWeapon;
@@ -418,13 +422,15 @@ public:
 
 	// Set functions for reflected component values
 	void SetMoveSpeed(float moveSpeed) { m_currentMoveSpeed = moveSpeed; };
-	void SetRotationSpeed(float rotationSpeed) { m_rotationSpeed = rotationSpeed; };
+	void SetRotationSpeedMouse(float rotationSpeed) { m_rotationSpeedMouse = rotationSpeed; };
+	void SetRotationSpeedController(float rotationSpeed) { m_rotationSpeedController = rotationSpeed; };
 	void SetRotationLimits(float minPitch, float maxPitch) { m_rotationLimitsMinPitch = minPitch; m_rotationLimitsMaxPitch = maxPitch; };
 	void SetJumpHeight(float jumpHeight) { m_jumpHeight = jumpHeight; };
 
 	// Get functions for reflected component values
 	float GetMoveSpeed() { return m_currentMoveSpeed; };
-	float GetRotationSpeed() { return m_rotationSpeed; };
+	float GetRotationSpeedMouse() { return m_rotationSpeedMouse; };
+	float GetRotationSpeedController() { return m_rotationSpeedController; };
 	void GetRotationLimits(float& minPitch, float& maxPitch) { minPitch = m_rotationLimitsMinPitch; maxPitch = m_rotationLimitsMaxPitch; };
 	float GetJumpHeight() { return m_jumpHeight; };
 

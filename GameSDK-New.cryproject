@@ -37,6 +37,7 @@
 		"s_ImplName": "CryAudioImplSDLMixer",
 		"es_EnableFlowgraphComponents": "1",
 		"sc_allowFlowGraphNodes": "1",
+		"i_xinput_deadzone_handling": "0",
 		"sv_gamerulesdefault": "schematyc::schematycs::gamerules::singleplayer",
 		"sys_ime": "1",
         "sys_splashscreen": "Libs/UI/textures/startscreen.tif",

@@ -24,7 +24,7 @@
     <userDocumentation author="User" description=""/>
     <extensions>
      <Graph>
-      <pos x="1043" y="2751"/>
+      <pos x="418" y="724"/>
       <nodes>
        <element key="2204abfd-21cc-4023-88bb-bec266751202" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="2204abfd-21cc-4023-88bb-bec266751202" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
@@ -43,6 +43,27 @@
          </inputs>
         </value>
        </element>
+       <element key="1c985f1c-3176-4075-971b-0ebd0a7c98ac" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="1c985f1c-3176-4075-971b-0ebd0a7c98ac">
+         <pos x="387" y="-454"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="f5079642-caa8-4089-9fec-7a4c05d4cfe0" typeGUID="87aa640f-b8c6-449f-bc37-2d5400009290">
+        <value guid="f5079642-caa8-4089-9fec-7a4c05d4cfe0">
+         <pos x="63" y="-1900"/>
+         <outputs>
+          <element name="1"/>
+          <element name="2"/>
+          <element name="3"/>
+          <element name="4"/>
+         </outputs>
+        </value>
+       </element>
        <element key="c32c21ae-8f0d-40a1-abdb-0220214fa96d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="c32c21ae-8f0d-40a1-abdb-0220214fa96d" objectGUID="">
          <pos x="667" y="1583"/>
@@ -57,6 +78,11 @@
          </inputs>
         </value>
        </element>
+       <element key="5468cf19-6135-40b9-9285-11a7d71177c6" typeGUID="a15c2533-d004-4266-b121-68404aa5e02f">
+        <value guid="5468cf19-6135-40b9-9285-11a7d71177c6" referenceGUID="c265a47c-f9e8-47a6-aef6-0871ec24c566" memberId="0">
+         <pos x="1347" y="-2904"/>
+        </value>
+       </element>
        <element key="c4f29cbb-d477-40c9-9c95-08d38ef28c19" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="c4f29cbb-d477-40c9-9c95-08d38ef28c19" objectGUID="dd099b13-0e5a-48d3-979f-4d0e30295e81">
          <pos x="701" y="1161"/>
@@ -69,35 +95,45 @@
          <signalId domain="Env" guid="b2561caa-0753-458b-a91f-e8e38b0f0cdf"/>
         </value>
        </element>
+       <element key="52baf99c-8083-410f-9344-a6de52b06254" typeGUID="87aa640f-b8c6-449f-bc37-2d5400009290">
+        <value guid="52baf99c-8083-410f-9344-a6de52b06254">
+         <pos x="54" y="-920"/>
+         <outputs>
+          <element name="1"/>
+          <element name="2"/>
+          <element name="3"/>
+          <element name="4"/>
+          <element name="5"/>
+          <element name="6"/>
+         </outputs>
+        </value>
+       </element>
        <element key="5aa47141-bc84-411e-ab18-998c6e747804" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="5aa47141-bc84-411e-ab18-998c6e747804" objectGUID="dd099b13-0e5a-48d3-979f-4d0e30295e81">
          <pos x="271" y="1165"/>
          <functionId domain="Env" guid="c41a9117-0292-4ff6-978a-f433345841b3"/>
         </value>
        </element>
-       <element key="12727469-af3f-41cf-9d70-153fe8c6919d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
-        <value guid="12727469-af3f-41cf-9d70-153fe8c6919d" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
-         <pos x="527" y="-1993"/>
-         <functionId domain="Env" guid="8718b792-ed67-48f7-9e5e-5d9c46f866aa"/>
-        </value>
-       </element>
-       <element key="92d2d9e2-95f0-41ed-9749-250e54ace00a" typeGUID="1d081133-e900-4244-add5-f0831d27b16f">
-        <value guid="92d2d9e2-95f0-41ed-9749-250e54ace00a">
-         <pos x="247" y="-1013"/>
-         <typeId domain="Env" guid="02b79308-c51c-4841-99ec-c887577217a7"/>
-         <cases>
-          <element value="jump"/>
-          <element value="shoot"/>
-          <element value="shoot2"/>
-          <element value="reload"/>
-          <element value="sprint"/>
-          <element value="crouch"/>
-         </cases>
+       <element key="7adff34f-f175-4189-b1b5-f87c1a2764c1" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="7adff34f-f175-4189-b1b5-f87c1a2764c1">
+         <pos x="387" y="-1013"/>
          <inputs>
-          <element value="">
+          <element value="false">
            <key type="Idx" value="1"/>
           </element>
          </inputs>
+        </value>
+       </element>
+       <element key="12727469-af3f-41cf-9d70-153fe8c6919d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="12727469-af3f-41cf-9d70-153fe8c6919d" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
+         <pos x="668" y="-1993"/>
+         <functionId domain="Env" guid="8718b792-ed67-48f7-9e5e-5d9c46f866aa"/>
+        </value>
+       </element>
+       <element key="e9117bc4-877a-41f2-860c-170347035430" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
+        <value guid="e9117bc4-877a-41f2-860c-170347035430" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="-32" y="-2973"/>
+         <signalId domain="Env" guid="ecdf0d8f-7e4b-4fa1-aefa-51dafd382ce9"/>
         </value>
        </element>
        <element key="849d6d38-af42-41f8-b7f6-6965db6dd02f" typeGUID="1d081133-e900-4244-add5-f0831d27b16f">
@@ -130,10 +166,25 @@
          </inputs>
         </value>
        </element>
+       <element key="a639dfa4-a3f0-421f-9ea0-646859e82734" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="a639dfa4-a3f0-421f-9ea0-646859e82734">
+         <pos x="387" y="-1996"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="eaee9da8-46a2-426d-a3d5-d32ecff3af4d" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
         <value guid="eaee9da8-46a2-426d-a3d5-d32ecff3af4d" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
          <pos x="-32" y="387"/>
          <signalId domain="Env" guid="7297c852-9eb8-4530-a7ad-e81d1bbfa16a"/>
+        </value>
+       </element>
+       <element key="0f85599e-a26c-426d-9a58-2387ba4910a3" typeGUID="a15c2533-d004-4266-b121-68404aa5e02f">
+        <value guid="0f85599e-a26c-426d-9a58-2387ba4910a3" referenceGUID="531a5f53-f5ec-4df8-9589-85113610649c" memberId="0">
+         <pos x="1348" y="-2621"/>
         </value>
        </element>
        <element key="6d0f88f6-64ef-4299-acbf-99b8a5aa8e1e" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -153,12 +204,68 @@
          </inputs>
         </value>
        </element>
+       <element key="eea04ce1-4952-42ec-bc9a-a4ffcc9134ae" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="eea04ce1-4952-42ec-bc9a-a4ffcc9134ae" objectGUID="">
+         <pos x="527" y="-3068"/>
+         <functionId domain="Env" guid="71c2cf50-8bbb-4d35-ba71-f6ffa895141d"/>
+         <inputs>
+          <element value="TODO: Move all this into a function">
+           <key type="UInt32" value="7172967"/>
+          </element>
+          <element value="Default">
+           <key type="UInt32" value="7566450"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="661fd1fc-80c6-42f4-a982-e730d06b6bca" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="661fd1fc-80c6-42f4-a982-e730d06b6bca" objectGUID="">
+         <pos x="247" y="-453"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="sprint">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="05b61e52-bbc3-4317-bcc9-a253291a8712" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="05b61e52-bbc3-4317-bcc9-a253291a8712" objectGUID="">
+         <pos x="248" y="-733"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="shoot2">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="ce044809-a7c5-4325-a886-f377d93defe5" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
         <value guid="ce044809-a7c5-4325-a886-f377d93defe5">
          <pos x="388" y="1087"/>
          <inputs>
           <element value="false">
            <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="e9e1dcd2-cbba-432d-b8be-6219e030517d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="e9e1dcd2-cbba-432d-b8be-6219e030517d" objectGUID="">
+         <pos x="525" y="-2883"/>
+         <functionId domain="Env" guid="86f6ed6b-44e3-4534-b600-37ba398760d5"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="shoot_ps4">
+           <key type="UInt32" value="98"/>
           </element>
          </inputs>
         </value>
@@ -197,6 +304,40 @@
          </inputs>
         </value>
        </element>
+       <element key="a91c6883-1c84-433a-bc98-409921566a1a" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="a91c6883-1c84-433a-bc98-409921566a1a" objectGUID="">
+         <pos x="527" y="-2974"/>
+         <functionId domain="Env" guid="86f6ed6b-44e3-4534-b600-37ba398760d5"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="shoot_xbox">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="0049a4d4-0984-433c-be51-5733a3d1cb57" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="0049a4d4-0984-433c-be51-5733a3d1cb57" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
+         <pos x="1508" y="-2694"/>
+         <functionId domain="Env" guid="ecf8d323-48bb-417c-af3a-64116b86e331"/>
+        </value>
+       </element>
+       <element key="50abcec2-762e-4352-aca8-afdd8a3dc54d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="50abcec2-762e-4352-aca8-afdd8a3dc54d" objectGUID="">
+         <pos x="248" y="-593"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="reload">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="ebaf9364-fcfe-4379-b684-c1a39a3643bd" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="ebaf9364-fcfe-4379-b684-c1a39a3643bd" objectGUID="89784630-c3af-4a6f-bdb3-7f72a04626b2">
          <pos x="806" y="666"/>
@@ -225,13 +366,37 @@
          </inputs>
         </value>
        </element>
+       <element key="d6f2c624-5297-43e7-8172-73648c445cd9" typeGUID="23145b7a-4ce3-45b8-a34b-1c997ea6448f">
+        <value guid="d6f2c624-5297-43e7-8172-73648c445cd9" referenceGUID="531a5f53-f5ec-4df8-9589-85113610649c">
+         <pos x="1787" y="-2553"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="34870258-2cfe-4417-83ac-251914be5643" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="34870258-2cfe-4417-83ac-251914be5643" objectGUID="">
-         <pos x="527" y="-312"/>
+         <pos x="667" y="-312"/>
          <functionId domain="Script" guid="f7cff11d-b931-4af7-86b6-caed9e03db88"/>
          <inputs>
           <element value="true">
            <key type="GUID" value="51679689-8527-4cc9-9ba6-9cb294ab1915"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="6a2c80d2-d7a1-442a-8f23-981b29a066e8" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="6a2c80d2-d7a1-442a-8f23-981b29a066e8" objectGUID="">
+         <pos x="1086" y="-2899"/>
+         <functionId domain="Env" guid="e51e4bd3-ec49-48fb-9c00-d354d137857f"/>
+         <inputs>
+          <element value="0">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="0">
+           <key type="UInt32" value="98"/>
           </element>
          </inputs>
         </value>
@@ -242,9 +407,33 @@
          <functionId domain="Script" guid="56574a3d-4e1e-4d09-8a51-f60ef949956d"/>
         </value>
        </element>
+       <element key="87c67bf4-243e-445a-b3ce-3150af735232" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="87c67bf4-243e-445a-b3ce-3150af735232" objectGUID="">
+         <pos x="247" y="-1573"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="crouch">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="95a4f361-4207-447d-98fe-69fd256f9051" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="95a4f361-4207-447d-98fe-69fd256f9051">
+         <pos x="1087" y="-2974"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="aba7ab27-ddf9-449a-9998-5b7f13cb1174" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="aba7ab27-ddf9-449a-9998-5b7f13cb1174" objectGUID="">
-         <pos x="528" y="-1572"/>
+         <pos x="668" y="-1572"/>
          <functionId domain="Script" guid="f7cff11d-b931-4af7-86b6-caed9e03db88"/>
          <inputs>
           <element value="false">
@@ -267,6 +456,20 @@
          </inputs>
         </value>
        </element>
+       <element key="30916ae5-9817-4554-8824-9938f7baf1e9" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="30916ae5-9817-4554-8824-9938f7baf1e9" objectGUID="">
+         <pos x="247" y="-1012"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="jump">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="b6b87890-faf5-4583-8b83-a8d90b5c6e32" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="b6b87890-faf5-4583-8b83-a8d90b5c6e32" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
          <pos x="668" y="1507"/>
@@ -276,6 +479,12 @@
            <key type="UInt32" value="6713206"/>
           </element>
          </inputs>
+        </value>
+       </element>
+       <element key="0be492dd-1796-4584-a013-2cd1d3a97fa5" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="0be492dd-1796-4584-a013-2cd1d3a97fa5" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
+         <pos x="1507" y="-2975"/>
+         <functionId domain="Env" guid="899ade13-94b7-417c-8f41-1b4d69f93904"/>
         </value>
        </element>
        <element key="b4188380-6dcf-4596-8880-f0d940c1f37c" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -294,13 +503,43 @@
        </element>
        <element key="25716bf3-86a1-45a6-9652-d9db6de08697" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="25716bf3-86a1-45a6-9652-d9db6de08697" objectGUID="">
-         <pos x="529" y="-1712"/>
+         <pos x="667" y="-1712"/>
          <functionId domain="Script" guid="73dde0ca-8d48-4f2e-a461-b25282dc7afb"/>
          <inputs>
           <element value="false">
            <key type="GUID" value="acbd19b3-b245-4185-a7fd-fe16e322814d"/>
           </element>
          </inputs>
+        </value>
+       </element>
+       <element key="87669ef9-8bbf-45b0-af5f-c19dd0c53326" typeGUID="23145b7a-4ce3-45b8-a34b-1c997ea6448f">
+        <value guid="87669ef9-8bbf-45b0-af5f-c19dd0c53326" referenceGUID="531a5f53-f5ec-4df8-9589-85113610649c">
+         <pos x="1788" y="-2694"/>
+         <inputs>
+          <element value="true">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="2e5a141d-3d10-45b8-8496-9276427e557d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="2e5a141d-3d10-45b8-8496-9276427e557d" objectGUID="">
+         <pos x="247" y="-874"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="shoot">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="71b77262-58c4-45cd-a1ce-261ac46f6866" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="71b77262-58c4-45cd-a1ce-261ac46f6866" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
+         <pos x="1507" y="-2552"/>
+         <functionId domain="Env" guid="4049ae0a-9cd8-4a74-b29c-951a3cdb3f76"/>
         </value>
        </element>
        <element key="f57d4c58-7474-45ce-87ea-6fa243b67d6a" typeGUID="23145b7a-4ce3-45b8-a34b-1c997ea6448f">
@@ -315,7 +554,7 @@
        </element>
        <element key="cdb8725c-20dd-45ea-a75e-d5b566993b2d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="cdb8725c-20dd-45ea-a75e-d5b566993b2d" objectGUID="">
-         <pos x="528" y="-453"/>
+         <pos x="668" y="-453"/>
          <functionId domain="Script" guid="73dde0ca-8d48-4f2e-a461-b25282dc7afb"/>
          <inputs>
           <element value="true">
@@ -324,9 +563,33 @@
          </inputs>
         </value>
        </element>
+       <element key="111fee6f-d55e-45fa-b03f-72a83a179eec" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="111fee6f-d55e-45fa-b03f-72a83a179eec" objectGUID="">
+         <pos x="525" y="-2604"/>
+         <functionId domain="Env" guid="86f6ed6b-44e3-4534-b600-37ba398760d5"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="shoot2_ps4">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="639002dd-ca37-4607-aeff-b58dbe6aa497" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="639002dd-ca37-4607-aeff-b58dbe6aa497">
+         <pos x="1365" y="-2694"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="fec91df6-18ab-461d-985a-cfb70a0586c4" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="fec91df6-18ab-461d-985a-cfb70a0586c4" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
-         <pos x="528" y="-871"/>
+         <pos x="668" y="-871"/>
          <functionId domain="Env" guid="899ade13-94b7-417c-8f41-1b4d69f93904"/>
         </value>
        </element>
@@ -382,7 +645,7 @@
        </element>
        <element key="645970c0-47bd-46b3-b78b-1e67cfe835e8" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
         <value guid="645970c0-47bd-46b3-b78b-1e67cfe835e8">
-         <pos x="808" y="-1012"/>
+         <pos x="948" y="-1012"/>
          <inputs>
           <element value="false">
            <key type="Idx" value="1"/>
@@ -392,8 +655,18 @@
        </element>
        <element key="e35b18dc-5107-46ee-badf-ae8f7e43a6da" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="e35b18dc-5107-46ee-badf-ae8f7e43a6da" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
-         <pos x="948" y="-1012"/>
+         <pos x="1088" y="-1012"/>
          <functionId domain="Env" guid="df2a9ae7-7724-4684-89f6-9df336f61ac2"/>
+        </value>
+       </element>
+       <element key="d77735d8-1c71-46fd-8e9c-78cd90e1292f" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="d77735d8-1c71-46fd-8e9c-78cd90e1292f">
+         <pos x="387" y="-1574"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
         </value>
        </element>
        <element key="76651f63-67eb-4723-8084-5eb035d67c5c" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -412,7 +685,7 @@
        </element>
        <element key="c3251f67-c7ae-472d-87b2-475a7e09d122" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="c3251f67-c7ae-472d-87b2-475a7e09d122" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
-         <pos x="1228" y="-1012"/>
+         <pos x="1368" y="-1012"/>
          <functionId domain="Env" guid="28bed6b2-a304-43ab-8854-95d28deb7a0d"/>
          <inputs>
           <element value="false">
@@ -430,6 +703,16 @@
        <element key="c9e985d4-4fee-4747-b6ac-aa56edfe8381" typeGUID="a15c2533-d004-4266-b121-68404aa5e02f">
         <value guid="c9e985d4-4fee-4747-b6ac-aa56edfe8381" referenceGUID="30bc1f14-6447-4d39-9791-e03f4eb30d45" memberId="0">
          <pos x="810" y="2859"/>
+        </value>
+       </element>
+       <element key="6437b2bb-0ecc-4752-9a84-cec2ffe8e5f5" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="6437b2bb-0ecc-4752-9a84-cec2ffe8e5f5">
+         <pos x="805" y="-2974"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
         </value>
        </element>
        <element key="3c314692-dc4c-4760-b5b0-12891be19220" typeGUID="87aa640f-b8c6-449f-bc37-2d5400009290">
@@ -487,6 +770,54 @@
          </inputs>
         </value>
        </element>
+       <element key="1d8914d8-abde-47eb-8b94-865bcf7a9a35" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="1d8914d8-abde-47eb-8b94-865bcf7a9a35" objectGUID="">
+         <pos x="246" y="-1713"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="sprint">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="b718ae77-ae70-4818-9f1d-7f431d984db5" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="b718ae77-ae70-4818-9f1d-7f431d984db5" objectGUID="">
+         <pos x="246" y="-1855"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="shoot2">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="2b18ffdd-17b3-4822-9818-d627943f7848" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="2b18ffdd-17b3-4822-9818-d627943f7848">
+         <pos x="386" y="-1856"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="eecb3539-ad9e-4858-8ddf-689b54a7ed72" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="eecb3539-ad9e-4858-8ddf-689b54a7ed72">
+         <pos x="386" y="-1714"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="a8807aea-755a-4889-8523-9cb918bfceb4" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="a8807aea-755a-4889-8523-9cb918bfceb4" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
          <pos x="547" y="463"/>
@@ -509,13 +840,57 @@
        </element>
        <element key="500152c4-fe9c-48d4-8aa5-ca74dd7dcd2d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="500152c4-fe9c-48d4-8aa5-ca74dd7dcd2d" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
-         <pos x="527" y="-591"/>
+         <pos x="667" y="-591"/>
          <functionId domain="Env" guid="88bbec52-4ee3-49b8-baae-4a445f946ef4"/>
+        </value>
+       </element>
+       <element key="f214c8a2-17d8-48e5-a4dc-13ce1c0b53d8" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="f214c8a2-17d8-48e5-a4dc-13ce1c0b53d8" objectGUID="">
+         <pos x="526" y="-2693"/>
+         <functionId domain="Env" guid="86f6ed6b-44e3-4534-b600-37ba398760d5"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="shoot2_xbox">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="4558350c-a7c0-4939-babc-e77069f7b41d" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="4558350c-a7c0-4939-babc-e77069f7b41d">
+         <pos x="388" y="-734"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="c55964f7-96ff-4963-bcfe-8c0062c96a67" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="c55964f7-96ff-4963-bcfe-8c0062c96a67">
+         <pos x="388" y="-594"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="3df5a943-7a21-4977-a3d0-947b26943fca" typeGUID="23145b7a-4ce3-45b8-a34b-1c997ea6448f">
+        <value guid="3df5a943-7a21-4977-a3d0-947b26943fca" referenceGUID="c265a47c-f9e8-47a6-aef6-0871ec24c566">
+         <pos x="1789" y="-2832"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
         </value>
        </element>
        <element key="41b9763d-83eb-4977-96d6-dd9d4ea5b83a" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="41b9763d-83eb-4977-96d6-dd9d4ea5b83a" objectGUID="f3890ff3-a009-4f19-89b1-1fdb7d772dba">
-         <pos x="1648" y="-1012"/>
+         <pos x="1788" y="-1012"/>
          <functionId domain="Env" guid="6eaef9e3-48d9-42ca-afdb-1872d811a83e"/>
          <inputs>
           <element value="RemoteJump">
@@ -531,7 +906,7 @@
        </element>
        <element key="58252222-c058-49b8-9ae6-13aff38e6de2" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="58252222-c058-49b8-9ae6-13aff38e6de2" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
-         <pos x="528" y="-732"/>
+         <pos x="668" y="-732"/>
          <functionId domain="Env" guid="ecf8d323-48bb-417c-af3a-64116b86e331"/>
         </value>
        </element>
@@ -539,6 +914,31 @@
         <value guid="01d24c93-8455-4a58-a6f2-0ca1094d4b74" objectGUID="560e8591-429f-4caa-ab74-0efef52c5119">
          <pos x="248" y="2486"/>
          <functionId domain="Env" guid="ca5f3864-29f9-41d4-8999-941e8804da75"/>
+        </value>
+       </element>
+       <element key="7ff96696-390f-4a5a-96d8-73071f28e806" typeGUID="87aa640f-b8c6-449f-bc37-2d5400009290">
+        <value guid="7ff96696-390f-4a5a-96d8-73071f28e806">
+         <pos x="248" y="-2974"/>
+         <outputs>
+          <element name="1"/>
+          <element name="2"/>
+         </outputs>
+        </value>
+       </element>
+       <element key="38b5afae-9fc9-4afa-ad55-e48d217d7b1e" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="38b5afae-9fc9-4afa-ad55-e48d217d7b1e" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
+         <pos x="1508" y="-2832"/>
+         <functionId domain="Env" guid="8718b792-ed67-48f7-9e5e-5d9c46f866aa"/>
+        </value>
+       </element>
+       <element key="b828a6d6-53e0-4b24-a9ea-aeeac287d0eb" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="b828a6d6-53e0-4b24-a9ea-aeeac287d0eb">
+         <pos x="387" y="-875"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
         </value>
        </element>
        <element key="2631a451-c3dd-4b38-a696-3518854f7324" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -558,6 +958,16 @@
        <element key="cef81c0f-29f6-4b39-9547-d79bf7219ccb" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
         <value guid="cef81c0f-29f6-4b39-9547-d79bf7219ccb">
          <pos x="808" y="1087"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="cdfbfe5d-ed91-4b93-b8ae-17b4724c968b" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="cdfbfe5d-ed91-4b93-b8ae-17b4724c968b">
+         <pos x="1366" y="-2975"/>
          <inputs>
           <element value="false">
            <key type="Idx" value="1"/>
@@ -623,6 +1033,48 @@
          </inputs>
         </value>
        </element>
+       <element key="634935b9-8bdc-4c4e-8bc3-e0aa6ce29110" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="634935b9-8bdc-4c4e-8bc3-e0aa6ce29110" objectGUID="">
+         <pos x="804" y="-2617"/>
+         <functionId domain="Env" guid="ff6f2ed1-942b-4726-9f13-b9e711cd28df"/>
+         <inputs>
+          <element value="false">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="269de8ae-cc05-4c53-9adb-9c083eeabd05" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="269de8ae-cc05-4c53-9adb-9c083eeabd05" objectGUID="">
+         <pos x="1086" y="-2619"/>
+         <functionId domain="Env" guid="e51e4bd3-ec49-48fb-9c00-d354d137857f"/>
+         <inputs>
+          <element value="0">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="0">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="5db37cbf-94c0-4c61-93ef-55cad48cddd1" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="5db37cbf-94c0-4c61-93ef-55cad48cddd1" objectGUID="">
+         <pos x="248" y="-314"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="crouch">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="58857bf1-14ae-4ca7-a21f-7e33dba43a65" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="58857bf1-14ae-4ca7-a21f-7e33dba43a65" objectGUID="be818e39-4e83-4160-9e1b-54e9ded4ef74">
          <pos x="247" y="2018"/>
@@ -637,6 +1089,20 @@
          </inputs>
         </value>
        </element>
+       <element key="c8152aab-03a5-4ccf-85f1-a453647b568a" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="c8152aab-03a5-4ccf-85f1-a453647b568a" objectGUID="">
+         <pos x="247" y="-1995"/>
+         <functionId domain="Script" guid="a0ff78d8-bca6-4336-b358-3d096d409115"/>
+         <inputs>
+          <element value="">
+           <key type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+          </element>
+          <element value="shoot">
+           <key type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="a7f36dfb-5667-4cee-ab37-5eab2d3a9d02" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="a7f36dfb-5667-4cee-ab37-5eab2d3a9d02" objectGUID="be818e39-4e83-4160-9e1b-54e9ded4ef74">
          <pos x="950" y="386"/>
@@ -644,6 +1110,16 @@
          <inputs>
           <element value="Render">
            <key type="UInt32" value="1954115685"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="00d2f35e-5bf0-4cf4-9a16-1fecee38b9c1" typeGUID="23145b7a-4ce3-45b8-a34b-1c997ea6448f">
+        <value guid="00d2f35e-5bf0-4cf4-9a16-1fecee38b9c1" referenceGUID="c265a47c-f9e8-47a6-aef6-0871ec24c566">
+         <pos x="1788" y="-2975"/>
+         <inputs>
+          <element value="true">
+           <key type="Idx" value="1"/>
           </element>
          </inputs>
         </value>
@@ -701,6 +1177,50 @@
          </inputs>
         </value>
        </element>
+       <element key="754ba8bb-c5d0-4d98-9806-ac1550d890fe" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="754ba8bb-c5d0-4d98-9806-ac1550d890fe">
+         <pos x="804" y="-2693"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="59546a13-5dbd-4daa-bd90-91efeb985919" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="59546a13-5dbd-4daa-bd90-91efeb985919" objectGUID="">
+         <pos x="805" y="-2898"/>
+         <functionId domain="Env" guid="ff6f2ed1-942b-4726-9f13-b9e711cd28df"/>
+         <inputs>
+          <element value="false">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="304e0191-245b-4dbc-bd0d-d55f4e4caf1e" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="304e0191-245b-4dbc-bd0d-d55f4e4caf1e">
+         <pos x="388" y="-315"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="7d1ecbc7-081c-4e09-a146-596c98a4d551" typeGUID="b30f637b-555a-4e2e-8558-87fa49d470c1">
+        <value guid="7d1ecbc7-081c-4e09-a146-596c98a4d551">
+         <pos x="1086" y="-2693"/>
+         <inputs>
+          <element value="false">
+           <key type="Idx" value="1"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="822d8771-cd97-4e41-bd77-1b5557538178" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="822d8771-cd97-4e41-bd77-1b5557538178" objectGUID="be818e39-4e83-4160-9e1b-54e9ded4ef74">
          <pos x="247" y="1926"/>
@@ -750,7 +1270,7 @@
        </element>
        <element key="3d219134-e9e0-4ea6-965c-d39ef63af91f" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="3d219134-e9e0-4ea6-965c-d39ef63af91f" objectGUID="dd099b13-0e5a-48d3-979f-4d0e30295e81">
-         <pos x="528" y="-1013"/>
+         <pos x="668" y="-1013"/>
          <functionId domain="Env" guid="c41a9117-0292-4ff6-978a-f433345841b3"/>
         </value>
        </element>
@@ -761,6 +1281,7 @@
           <element name="1"/>
           <element name="2"/>
           <element name="3"/>
+          <element name="4"/>
          </outputs>
         </value>
        </element>
@@ -769,26 +1290,9 @@
          <pos x="808" y="2573"/>
         </value>
        </element>
-       <element key="9a7765b8-c902-4f8f-9507-3021148c3ea9" typeGUID="1d081133-e900-4244-add5-f0831d27b16f">
-        <value guid="9a7765b8-c902-4f8f-9507-3021148c3ea9">
-         <pos x="249" y="-1991"/>
-         <typeId domain="Env" guid="02b79308-c51c-4841-99ec-c887577217a7"/>
-         <cases>
-          <element value="shoot"/>
-          <element value="shoot2"/>
-          <element value="sprint"/>
-          <element value="crouch"/>
-         </cases>
-         <inputs>
-          <element value="">
-           <key type="Idx" value="1"/>
-          </element>
-         </inputs>
-        </value>
-       </element>
        <element key="84b256c5-1983-4fc4-8a0d-63b8f2400b0f" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="84b256c5-1983-4fc4-8a0d-63b8f2400b0f" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
-         <pos x="528" y="-1853"/>
+         <pos x="669" y="-1853"/>
          <functionId domain="Env" guid="4049ae0a-9cd8-4a74-b29c-951a3cdb3f76"/>
         </value>
        </element>
@@ -800,22 +1304,6 @@
        </element>
       </nodes>
       <links>
-       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a">
-        <srcOutputId type="Idx" value="0"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a" dstNodeGUID="fec91df6-18ab-461d-985a-cfb70a0586c4">
-        <srcOutputId type="Idx" value="2"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a">
-        <srcOutputId type="UInt32" value="1633907822"/>
-        <dstInputId type="Idx" value="1"/>
-       </element>
-       <element srcNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a" dstNodeGUID="3d219134-e9e0-4ea6-965c-d39ef63af91f">
-        <srcOutputId type="Idx" value="1"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
        <element srcNodeGUID="3d219134-e9e0-4ea6-965c-d39ef63af91f" dstNodeGUID="645970c0-47bd-46b3-b78b-1e67cfe835e8">
         <srcOutputId type="UInt32" value="1869506418"/>
         <dstInputId type="Idx" value="1"/>
@@ -831,14 +1319,6 @@
        <element srcNodeGUID="22436488-0140-4efa-bf11-e6a087b554c2" dstNodeGUID="a8807aea-755a-4889-8523-9cb918bfceb4">
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="fc153179-9944-4be9-8c74-77422d59ec79" dstNodeGUID="9a7765b8-c902-4f8f-9507-3021148c3ea9">
-        <srcOutputId type="Idx" value="0"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="fc153179-9944-4be9-8c74-77422d59ec79" dstNodeGUID="9a7765b8-c902-4f8f-9507-3021148c3ea9">
-        <srcOutputId type="UInt32" value="1633907822"/>
-        <dstInputId type="Idx" value="1"/>
        </element>
        <element srcNodeGUID="f998925a-d192-40db-8c0c-61b6f2c7a39c" dstNodeGUID="3c314692-dc4c-4760-b5b0-12891be19220">
         <srcOutputId type="Idx" value="0"/>
@@ -866,18 +1346,6 @@
        </element>
        <element srcNodeGUID="22436488-0140-4efa-bf11-e6a087b554c2" dstNodeGUID="69e59c99-18e2-48a9-a7b4-379d1d29560b">
         <srcOutputId type="Idx" value="1"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="9a7765b8-c902-4f8f-9507-3021148c3ea9" dstNodeGUID="12727469-af3f-41cf-9d70-153fe8c6919d">
-        <srcOutputId type="Idx" value="1"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="9a7765b8-c902-4f8f-9507-3021148c3ea9" dstNodeGUID="84b256c5-1983-4fc4-8a0d-63b8f2400b0f">
-        <srcOutputId type="Idx" value="2"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a" dstNodeGUID="58252222-c058-49b8-9ae6-13aff38e6de2">
-        <srcOutputId type="Idx" value="3"/>
         <dstInputId type="Idx" value="0"/>
        </element>
        <element srcNodeGUID="a8807aea-755a-4889-8523-9cb918bfceb4" dstNodeGUID="f4b943fb-7c04-4d96-a734-95b493acb1bb">
@@ -1012,28 +1480,8 @@
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="Idx" value="0"/>
        </element>
-       <element srcNodeGUID="9a7765b8-c902-4f8f-9507-3021148c3ea9" dstNodeGUID="aba7ab27-ddf9-449a-9998-5b7f13cb1174">
-        <srcOutputId type="Idx" value="4"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="9a7765b8-c902-4f8f-9507-3021148c3ea9" dstNodeGUID="25716bf3-86a1-45a6-9652-d9db6de08697">
-        <srcOutputId type="Idx" value="3"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
        <element srcNodeGUID="25d83dc6-4e2c-4e90-b5f4-e3fab8166e38" dstNodeGUID="f57d4c58-7474-45ce-87ea-6fa243b67d6a">
         <srcOutputId type="Idx" value="0"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a" dstNodeGUID="cdb8725c-20dd-45ea-a75e-d5b566993b2d">
-        <srcOutputId type="Idx" value="5"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a" dstNodeGUID="34870258-2cfe-4417-83ac-251914be5643">
-        <srcOutputId type="Idx" value="6"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="92d2d9e2-95f0-41ed-9749-250e54ace00a" dstNodeGUID="500152c4-fe9c-48d4-8aa5-ca74dd7dcd2d">
-        <srcOutputId type="Idx" value="4"/>
         <dstInputId type="Idx" value="0"/>
        </element>
        <element srcNodeGUID="95a098ee-f058-4e7b-877f-debf7fc5c6af" dstNodeGUID="25d83dc6-4e2c-4e90-b5f4-e3fab8166e38">
@@ -1116,6 +1564,370 @@
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="UInt32" value="1667785074"/>
        </element>
+       <element srcNodeGUID="30916ae5-9817-4554-8824-9938f7baf1e9" dstNodeGUID="7adff34f-f175-4189-b1b5-f87c1a2764c1">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="30916ae5-9817-4554-8824-9938f7baf1e9" dstNodeGUID="7adff34f-f175-4189-b1b5-f87c1a2764c1">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="7adff34f-f175-4189-b1b5-f87c1a2764c1" dstNodeGUID="3d219134-e9e0-4ea6-965c-d39ef63af91f">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="30916ae5-9817-4554-8824-9938f7baf1e9">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="52baf99c-8083-410f-9344-a6de52b06254">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="52baf99c-8083-410f-9344-a6de52b06254" dstNodeGUID="30916ae5-9817-4554-8824-9938f7baf1e9">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="2e5a141d-3d10-45b8-8496-9276427e557d" dstNodeGUID="b828a6d6-53e0-4b24-a9ea-aeeac287d0eb">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="2e5a141d-3d10-45b8-8496-9276427e557d" dstNodeGUID="b828a6d6-53e0-4b24-a9ea-aeeac287d0eb">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="05b61e52-bbc3-4317-bcc9-a253291a8712" dstNodeGUID="4558350c-a7c0-4939-babc-e77069f7b41d">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="05b61e52-bbc3-4317-bcc9-a253291a8712" dstNodeGUID="4558350c-a7c0-4939-babc-e77069f7b41d">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="50abcec2-762e-4352-aca8-afdd8a3dc54d" dstNodeGUID="c55964f7-96ff-4963-bcfe-8c0062c96a67">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="50abcec2-762e-4352-aca8-afdd8a3dc54d" dstNodeGUID="c55964f7-96ff-4963-bcfe-8c0062c96a67">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="661fd1fc-80c6-42f4-a982-e730d06b6bca" dstNodeGUID="1c985f1c-3176-4075-971b-0ebd0a7c98ac">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="661fd1fc-80c6-42f4-a982-e730d06b6bca" dstNodeGUID="1c985f1c-3176-4075-971b-0ebd0a7c98ac">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="5db37cbf-94c0-4c61-93ef-55cad48cddd1" dstNodeGUID="304e0191-245b-4dbc-bd0d-d55f4e4caf1e">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="5db37cbf-94c0-4c61-93ef-55cad48cddd1" dstNodeGUID="304e0191-245b-4dbc-bd0d-d55f4e4caf1e">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="52baf99c-8083-410f-9344-a6de52b06254" dstNodeGUID="2e5a141d-3d10-45b8-8496-9276427e557d">
+        <srcOutputId type="Idx" value="1"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="52baf99c-8083-410f-9344-a6de52b06254" dstNodeGUID="05b61e52-bbc3-4317-bcc9-a253291a8712">
+        <srcOutputId type="Idx" value="2"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="52baf99c-8083-410f-9344-a6de52b06254" dstNodeGUID="50abcec2-762e-4352-aca8-afdd8a3dc54d">
+        <srcOutputId type="Idx" value="3"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="52baf99c-8083-410f-9344-a6de52b06254" dstNodeGUID="661fd1fc-80c6-42f4-a982-e730d06b6bca">
+        <srcOutputId type="Idx" value="4"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="52baf99c-8083-410f-9344-a6de52b06254" dstNodeGUID="5db37cbf-94c0-4c61-93ef-55cad48cddd1">
+        <srcOutputId type="Idx" value="5"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="2e5a141d-3d10-45b8-8496-9276427e557d">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="05b61e52-bbc3-4317-bcc9-a253291a8712">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="50abcec2-762e-4352-aca8-afdd8a3dc54d">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="661fd1fc-80c6-42f4-a982-e730d06b6bca">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="50ca8286-6371-4d2e-acdc-05d9b18ea281" dstNodeGUID="5db37cbf-94c0-4c61-93ef-55cad48cddd1">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="b828a6d6-53e0-4b24-a9ea-aeeac287d0eb" dstNodeGUID="fec91df6-18ab-461d-985a-cfb70a0586c4">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="4558350c-a7c0-4939-babc-e77069f7b41d" dstNodeGUID="58252222-c058-49b8-9ae6-13aff38e6de2">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="c55964f7-96ff-4963-bcfe-8c0062c96a67" dstNodeGUID="500152c4-fe9c-48d4-8aa5-ca74dd7dcd2d">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="1c985f1c-3176-4075-971b-0ebd0a7c98ac" dstNodeGUID="cdb8725c-20dd-45ea-a75e-d5b566993b2d">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="304e0191-245b-4dbc-bd0d-d55f4e4caf1e" dstNodeGUID="34870258-2cfe-4417-83ac-251914be5643">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="fc153179-9944-4be9-8c74-77422d59ec79" dstNodeGUID="f5079642-caa8-4089-9fec-7a4c05d4cfe0">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="c8152aab-03a5-4ccf-85f1-a453647b568a" dstNodeGUID="a639dfa4-a3f0-421f-9ea0-646859e82734">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="c8152aab-03a5-4ccf-85f1-a453647b568a" dstNodeGUID="a639dfa4-a3f0-421f-9ea0-646859e82734">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="b718ae77-ae70-4818-9f1d-7f431d984db5" dstNodeGUID="2b18ffdd-17b3-4822-9818-d627943f7848">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="b718ae77-ae70-4818-9f1d-7f431d984db5" dstNodeGUID="2b18ffdd-17b3-4822-9818-d627943f7848">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="1d8914d8-abde-47eb-8b94-865bcf7a9a35" dstNodeGUID="eecb3539-ad9e-4858-8ddf-689b54a7ed72">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="1d8914d8-abde-47eb-8b94-865bcf7a9a35" dstNodeGUID="eecb3539-ad9e-4858-8ddf-689b54a7ed72">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="87c67bf4-243e-445a-b3ce-3150af735232" dstNodeGUID="d77735d8-1c71-46fd-8e9c-78cd90e1292f">
+        <srcOutputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="87c67bf4-243e-445a-b3ce-3150af735232" dstNodeGUID="d77735d8-1c71-46fd-8e9c-78cd90e1292f">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="f5079642-caa8-4089-9fec-7a4c05d4cfe0" dstNodeGUID="c8152aab-03a5-4ccf-85f1-a453647b568a">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="f5079642-caa8-4089-9fec-7a4c05d4cfe0" dstNodeGUID="b718ae77-ae70-4818-9f1d-7f431d984db5">
+        <srcOutputId type="Idx" value="1"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="f5079642-caa8-4089-9fec-7a4c05d4cfe0" dstNodeGUID="1d8914d8-abde-47eb-8b94-865bcf7a9a35">
+        <srcOutputId type="Idx" value="2"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="f5079642-caa8-4089-9fec-7a4c05d4cfe0" dstNodeGUID="87c67bf4-243e-445a-b3ce-3150af735232">
+        <srcOutputId type="Idx" value="3"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="fc153179-9944-4be9-8c74-77422d59ec79" dstNodeGUID="c8152aab-03a5-4ccf-85f1-a453647b568a">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="fc153179-9944-4be9-8c74-77422d59ec79" dstNodeGUID="b718ae77-ae70-4818-9f1d-7f431d984db5">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="fc153179-9944-4be9-8c74-77422d59ec79" dstNodeGUID="1d8914d8-abde-47eb-8b94-865bcf7a9a35">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="fc153179-9944-4be9-8c74-77422d59ec79" dstNodeGUID="87c67bf4-243e-445a-b3ce-3150af735232">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+       </element>
+       <element srcNodeGUID="a639dfa4-a3f0-421f-9ea0-646859e82734" dstNodeGUID="12727469-af3f-41cf-9d70-153fe8c6919d">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="2b18ffdd-17b3-4822-9818-d627943f7848" dstNodeGUID="84b256c5-1983-4fc4-8a0d-63b8f2400b0f">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="eecb3539-ad9e-4858-8ddf-689b54a7ed72" dstNodeGUID="25716bf3-86a1-45a6-9652-d9db6de08697">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="d77735d8-1c71-46fd-8e9c-78cd90e1292f" dstNodeGUID="aba7ab27-ddf9-449a-9998-5b7f13cb1174">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="e9117bc4-877a-41f2-860c-170347035430" dstNodeGUID="a91c6883-1c84-433a-bc98-409921566a1a">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="e9117bc4-877a-41f2-860c-170347035430" dstNodeGUID="6a2c80d2-d7a1-442a-8f23-981b29a066e8">
+        <srcOutputId type="UInt32" value="1986096245"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="5468cf19-6135-40b9-9285-11a7d71177c6" dstNodeGUID="cdfbfe5d-ed91-4b93-b8ae-17b4724c968b">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="95a4f361-4207-447d-98fe-69fd256f9051" dstNodeGUID="cdfbfe5d-ed91-4b93-b8ae-17b4724c968b">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="95a4f361-4207-447d-98fe-69fd256f9051" dstNodeGUID="38b5afae-9fc9-4afa-ad55-e48d217d7b1e">
+        <srcOutputId type="Idx" value="1"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="38b5afae-9fc9-4afa-ad55-e48d217d7b1e" dstNodeGUID="3df5a943-7a21-4977-a3d0-947b26943fca">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="cdfbfe5d-ed91-4b93-b8ae-17b4724c968b" dstNodeGUID="0be492dd-1796-4584-a013-2cd1d3a97fa5">
+        <srcOutputId type="Idx" value="1"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="0be492dd-1796-4584-a013-2cd1d3a97fa5" dstNodeGUID="00d2f35e-5bf0-4cf4-9a16-1fecee38b9c1">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="e9e1dcd2-cbba-432d-b8be-6219e030517d" dstNodeGUID="59546a13-5dbd-4daa-bd90-91efeb985919">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="e9e1dcd2-cbba-432d-b8be-6219e030517d" dstNodeGUID="59546a13-5dbd-4daa-bd90-91efeb985919">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="98"/>
+       </element>
+       <element srcNodeGUID="e9117bc4-877a-41f2-860c-170347035430" dstNodeGUID="e9e1dcd2-cbba-432d-b8be-6219e030517d">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="6a2c80d2-d7a1-442a-8f23-981b29a066e8" dstNodeGUID="95a4f361-4207-447d-98fe-69fd256f9051">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="59546a13-5dbd-4daa-bd90-91efeb985919" dstNodeGUID="6437b2bb-0ecc-4752-9a84-cec2ffe8e5f5">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="a91c6883-1c84-433a-bc98-409921566a1a" dstNodeGUID="e9e1dcd2-cbba-432d-b8be-6219e030517d">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="a91c6883-1c84-433a-bc98-409921566a1a" dstNodeGUID="59546a13-5dbd-4daa-bd90-91efeb985919">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="59546a13-5dbd-4daa-bd90-91efeb985919" dstNodeGUID="6437b2bb-0ecc-4752-9a84-cec2ffe8e5f5">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="6a2c80d2-d7a1-442a-8f23-981b29a066e8" dstNodeGUID="95a4f361-4207-447d-98fe-69fd256f9051">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="e9117bc4-877a-41f2-860c-170347035430" dstNodeGUID="7ff96696-390f-4a5a-96d8-73071f28e806">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="7ff96696-390f-4a5a-96d8-73071f28e806" dstNodeGUID="a91c6883-1c84-433a-bc98-409921566a1a">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="7d1ecbc7-081c-4e09-a146-596c98a4d551" dstNodeGUID="639002dd-ca37-4607-aeff-b58dbe6aa497">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="111fee6f-d55e-45fa-b03f-72a83a179eec" dstNodeGUID="634935b9-8bdc-4c4e-8bc3-e0aa6ce29110">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="754ba8bb-c5d0-4d98-9806-ac1550d890fe" dstNodeGUID="269de8ae-cc05-4c53-9adb-9c083eeabd05">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="f214c8a2-17d8-48e5-a4dc-13ce1c0b53d8" dstNodeGUID="634935b9-8bdc-4c4e-8bc3-e0aa6ce29110">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="634935b9-8bdc-4c4e-8bc3-e0aa6ce29110" dstNodeGUID="754ba8bb-c5d0-4d98-9806-ac1550d890fe">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="269de8ae-cc05-4c53-9adb-9c083eeabd05" dstNodeGUID="7d1ecbc7-081c-4e09-a146-596c98a4d551">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="269de8ae-cc05-4c53-9adb-9c083eeabd05" dstNodeGUID="7d1ecbc7-081c-4e09-a146-596c98a4d551">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="f214c8a2-17d8-48e5-a4dc-13ce1c0b53d8" dstNodeGUID="111fee6f-d55e-45fa-b03f-72a83a179eec">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="634935b9-8bdc-4c4e-8bc3-e0aa6ce29110" dstNodeGUID="754ba8bb-c5d0-4d98-9806-ac1550d890fe">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="111fee6f-d55e-45fa-b03f-72a83a179eec" dstNodeGUID="634935b9-8bdc-4c4e-8bc3-e0aa6ce29110">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="98"/>
+       </element>
+       <element srcNodeGUID="7ff96696-390f-4a5a-96d8-73071f28e806" dstNodeGUID="f214c8a2-17d8-48e5-a4dc-13ce1c0b53d8">
+        <srcOutputId type="Idx" value="1"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="e9117bc4-877a-41f2-860c-170347035430" dstNodeGUID="f214c8a2-17d8-48e5-a4dc-13ce1c0b53d8">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="e9117bc4-877a-41f2-860c-170347035430" dstNodeGUID="111fee6f-d55e-45fa-b03f-72a83a179eec">
+        <srcOutputId type="UInt32" value="1633907822"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="639002dd-ca37-4607-aeff-b58dbe6aa497" dstNodeGUID="0049a4d4-0984-433c-be51-5733a3d1cb57">
+        <srcOutputId type="Idx" value="1"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="7d1ecbc7-081c-4e09-a146-596c98a4d551" dstNodeGUID="71b77262-58c4-45cd-a1ce-261ac46f6866">
+        <srcOutputId type="Idx" value="1"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="0049a4d4-0984-433c-be51-5733a3d1cb57" dstNodeGUID="87669ef9-8bbf-45b0-af5f-c19dd0c53326">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="71b77262-58c4-45cd-a1ce-261ac46f6866" dstNodeGUID="d6f2c624-5297-43e7-8172-73648c445cd9">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="0f85599e-a26c-426d-9a58-2387ba4910a3" dstNodeGUID="639002dd-ca37-4607-aeff-b58dbe6aa497">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="1"/>
+       </element>
+       <element srcNodeGUID="e9117bc4-877a-41f2-860c-170347035430" dstNodeGUID="269de8ae-cc05-4c53-9adb-9c083eeabd05">
+        <srcOutputId type="UInt32" value="1986096245"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="6437b2bb-0ecc-4752-9a84-cec2ffe8e5f5" dstNodeGUID="6a2c80d2-d7a1-442a-8f23-981b29a066e8">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
       </links>
      </Graph>
     </extensions>
@@ -1134,7 +1946,7 @@
     </children>
    </element>
    <element elementType="ComponentInstance" guid="49480795-1c51-4ee3-928f-e4678b5a9e5f" name="CPlayerComponent" Schematyc::EMPEnv="clientserver" accessor="Public" typeGUID="63f4c0c6-32af-4acb-8fb0-57d45dd14725">
-    <properties MoveSpeedWalking="4" MoveSpeedCrouching="2.5" MoveSpeedSprinting="8.4399996" RotationSpeed="0.0020000001" RotationLimitsMinPitch="-1.5" RotationLimitsMaxPitch="1.5" JumpHeight="5" BaseViewHeight="1.4" BaseViewHeightCrouching="0.875" TorsoViewHeight="0.34999999" DefaultWeapon="schematyc::schematycs::weapons::pistol" DefaultWeapon2="schematyc::schematycs::weapons::shotgun"/>
+    <properties MoveSpeedWalking="4" MoveSpeedCrouching="2.5" MoveSpeedSprinting="8.4399996" RotationSpeedMouse="0.0020000001" RotationSpeedController="3" RotationLimitsMinPitch="-1.5" RotationLimitsMaxPitch="1.5" JumpHeight="5" BaseViewHeight="1.4" BaseViewHeightCrouching="0.875" TorsoViewHeight="0.34999999" DefaultWeapon="schematyc::schematycs::weapons::pistol" DefaultWeapon2="schematyc::schematycs::weapons::shotgun"/>
     <extensions />
     <children />
    </element>
@@ -1165,12 +1977,12 @@
     <transform>
      <translation>
       <position>
-       <element element="-1.0430813e-08"/>
-       <element element="0.11275482"/>
-       <element element="1.7313402"/>
+       <element element="1.2223608e-10"/>
+       <element element="-0.0013999963"/>
+       <element element="1.7499971"/>
       </position>
      </translation>
-     <rotation x="-18.793398" y="-5.0888875e-14" z="5.1226416e-06"/>
+     <rotation x="0.22918308" y="2.0010321e-08" z="3.4150946e-06"/>
      <scale>
       <element element="1"/>
       <element element="1"/>
@@ -1222,16 +2034,16 @@
     <transform>
      <translation>
       <position>
-       <element element="-0.02349614"/>
-       <element element="-0.55799437"/>
-       <element element="0.24670684"/>
+       <element element="-0.023496266"/>
+       <element element="-0.15161708"/>
+       <element element="0.12781489"/>
       </position>
      </translation>
-     <rotation x="-16.818306" y="1.0698833" z="3.2541778"/>
+     <rotation x="2.1724374" y="-0.048510458" z="3.4250107"/>
      <scale>
       <element element="1"/>
       <element element="0.99999994"/>
-      <element element="1"/>
+      <element element="0.99999994"/>
      </scale>
     </transform>
     <properties Type="None" Character="Objects/Characters/human/sdk_player/sdk_player.cdf" Material="" DatabasePath="Animations/Mannequin/ADB/playerAnims1P.adb" ControllerDefPath="Animations/Mannequin/ADB/playerControllerDefs.xml" DefaultScope="Char1P" DefaultFragment="" AnimDriven="true" GroundAlign="false">
@@ -1255,7 +2067,7 @@
     <userDocumentation author="User" description=""/>
     <extensions>
      <Graph>
-      <pos x="880" y="-1081"/>
+      <pos x="337" y="-1413"/>
       <nodes>
        <element key="d8c8481d-7c6b-4063-a2b3-84afcb74fe79" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="d8c8481d-7c6b-4063-a2b3-84afcb74fe79" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
@@ -1330,10 +2142,27 @@
          </inputs>
         </value>
        </element>
+       <element key="df8caaa2-6e23-434b-9ca7-096f26baea77" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
+        <value guid="df8caaa2-6e23-434b-9ca7-096f26baea77" objectGUID="">
+         <pos x="-34" y="-1573"/>
+         <signalId domain="Script" guid="355e9ea2-3298-49e9-88d6-95395496cb22"/>
+        </value>
+       </element>
        <element key="1705d81e-3ddd-4362-8751-0ec53e3164d8" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
         <value guid="1705d81e-3ddd-4362-8751-0ec53e3164d8" objectGUID="">
          <pos x="-34" y="-1434"/>
          <signalId domain="Script" guid="c9570251-6c87-4c36-890d-7009ccac74eb"/>
+        </value>
+       </element>
+       <element key="a08b5d47-d015-43f9-b9f3-ff1063d8e9bc" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="a08b5d47-d015-43f9-b9f3-ff1063d8e9bc" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
+         <pos x="267" y="-1573"/>
+         <functionId domain="Env" guid="fbcec922-5f6e-449a-9e1c-48f1748363ab"/>
+         <inputs>
+          <element value="0">
+           <key type="UInt32" value="1920168036"/>
+          </element>
+         </inputs>
         </value>
        </element>
        <element key="315a91b6-81ad-447e-a2f2-c389be98ae56" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -1816,6 +2645,14 @@
        <element srcNodeGUID="c92b0351-1dff-4252-a063-61d26f2d3073" dstNodeGUID="c22c92ce-3156-4494-ba3f-e7aabf779fa1">
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="df8caaa2-6e23-434b-9ca7-096f26baea77" dstNodeGUID="a08b5d47-d015-43f9-b9f3-ff1063d8e9bc">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="df8caaa2-6e23-434b-9ca7-096f26baea77" dstNodeGUID="a08b5d47-d015-43f9-b9f3-ff1063d8e9bc">
+        <srcOutputId type="GUID" value="d996151e-9e13-421c-b555-3341da77b109"/>
+        <dstInputId type="UInt32" value="1920168036"/>
        </element>
       </links>
      </Graph>
@@ -2506,8 +3343,34 @@
     <userDocumentation author="User" description=""/>
     <extensions>
      <Graph>
-      <pos x="1517" y="65"/>
+      <pos x="505" y="-695"/>
       <nodes>
+       <element key="61d7fc3b-f7e7-4018-a405-f26cf1bcf4f4" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="61d7fc3b-f7e7-4018-a405-f26cf1bcf4f4" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="385" y="286"/>
+         <functionId domain="Env" guid="d7ce1bf1-f192-4e0d-b3d6-305b31e8c693"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="pad_rtrigger">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="shoot_ps4">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="dac8159c-3c44-409b-8397-24497249fba0" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="dac8159c-3c44-409b-8397-24497249fba0" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
          <pos x="948" y="-34"/>
@@ -2523,6 +3386,58 @@
            <key type="UInt32" value="1801812334"/>
           </element>
           <element value="sprint">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="cfd88f84-080a-4129-85e2-dfe7c1c52f62" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="cfd88f84-080a-4129-85e2-dfe7c1c52f62" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="111" y="288"/>
+         <functionId domain="Env" guid="d7ce1bf1-f192-4e0d-b3d6-305b31e8c693"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="pad_cross">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="jump_ps4">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="ac0e8d32-b27d-4144-b41b-669066eb5cfb" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="ac0e8d32-b27d-4144-b41b-669066eb5cfb" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="948" y="126"/>
+         <functionId domain="Env" guid="5d8ddad6-aefd-4a1a-8ba0-f27f7836ac05"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="xi_shoulderl">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="sprint_xbox">
            <key type="UInt32" value="1851878757"/>
           </element>
           <element value="true">
@@ -2586,6 +3501,58 @@
          </inputs>
         </value>
        </element>
+       <element key="0f19d59b-409c-42f0-850a-62946806b8ca" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="0f19d59b-409c-42f0-850a-62946806b8ca" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="386" y="125"/>
+         <functionId domain="Env" guid="5d8ddad6-aefd-4a1a-8ba0-f27f7836ac05"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="xi_triggerr">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="shoot_xbox">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="6613fec0-fe0f-448e-b1fd-6d2a83af0433" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="6613fec0-fe0f-448e-b1fd-6d2a83af0433" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="668" y="126"/>
+         <functionId domain="Env" guid="5d8ddad6-aefd-4a1a-8ba0-f27f7836ac05"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="xi_triggerl">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="shoot2_xbox">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="94d8bf50-4506-4533-a2ab-df383bbe49ed" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="94d8bf50-4506-4533-a2ab-df383bbe49ed" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
          <pos x="668" y="-33"/>
@@ -2615,6 +3582,32 @@
        <element key="3fa820ae-8677-4692-aa53-0fbcf2ec6b68" typeGUID="12bdfa06-ba95-4e48-bb2d-bb48a7080abc">
         <value guid="3fa820ae-8677-4692-aa53-0fbcf2ec6b68">
          <pos x="-33" y="-32"/>
+        </value>
+       </element>
+       <element key="8ed61828-377e-46c8-89d9-92bea6b03729" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="8ed61828-377e-46c8-89d9-92bea6b03729" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="1229" y="123"/>
+         <functionId domain="Env" guid="5d8ddad6-aefd-4a1a-8ba0-f27f7836ac05"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="xi_thumbl">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="crouch_xbox">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
         </value>
        </element>
        <element key="766e0935-cf36-46e9-857c-e591308453df" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -2657,6 +3650,110 @@
          </inputs>
         </value>
        </element>
+       <element key="4a78e785-e47b-47ed-9235-d24ecb96e830" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="4a78e785-e47b-47ed-9235-d24ecb96e830" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="1502" y="288"/>
+         <functionId domain="Env" guid="d7ce1bf1-f192-4e0d-b3d6-305b31e8c693"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="pad_square">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="reload_ps4">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="52f6fe9a-4595-4880-bb21-d76a3b69e2d2" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="52f6fe9a-4595-4880-bb21-d76a3b69e2d2" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="1506" y="127"/>
+         <functionId domain="Env" guid="5d8ddad6-aefd-4a1a-8ba0-f27f7836ac05"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="xi_x">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="reload_xbox">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="5cbf9ec5-3940-48ed-b3f1-efec9cfe75cb" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="5cbf9ec5-3940-48ed-b3f1-efec9cfe75cb" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="1228" y="284"/>
+         <functionId domain="Env" guid="d7ce1bf1-f192-4e0d-b3d6-305b31e8c693"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="pad_l3">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="crouch_ps4">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="51ec766a-bb54-4961-a9e8-a02727b7de41" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="51ec766a-bb54-4961-a9e8-a02727b7de41" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="112" y="127"/>
+         <functionId domain="Env" guid="5d8ddad6-aefd-4a1a-8ba0-f27f7836ac05"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="xi_a">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="jump_xbox">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
        <element key="7c1e4192-4347-4a99-9b14-6edb4a4ae8d1" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="7c1e4192-4347-4a99-9b14-6edb4a4ae8d1" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
          <pos x="1228" y="-34"/>
@@ -2683,29 +3780,129 @@
          </inputs>
         </value>
        </element>
+       <element key="37c52d8f-78bf-4b37-a20f-86029397caad" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="37c52d8f-78bf-4b37-a20f-86029397caad" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="947" y="287"/>
+         <functionId domain="Env" guid="d7ce1bf1-f192-4e0d-b3d6-305b31e8c693"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="pad_l1">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="sprint_ps4">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="e4d5d9e3-7bc1-4b4e-ac29-80fb7d8f57c4" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="e4d5d9e3-7bc1-4b4e-ac29-80fb7d8f57c4" objectGUID="6e8bcb28-b9ef-4197-a29e-59136d644858">
+         <pos x="669" y="288"/>
+         <functionId domain="Env" guid="d7ce1bf1-f192-4e0d-b3d6-305b31e8c693"/>
+         <inputs>
+          <element value="player">
+           <key type="UInt32" value="1735552885"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1752132708"/>
+          </element>
+          <element value="pad_ltrigger">
+           <key type="UInt32" value="1801812334"/>
+          </element>
+          <element value="shoot2_ps4">
+           <key type="UInt32" value="1851878757"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1886545267"/>
+          </element>
+          <element value="true">
+           <key type="UInt32" value="1919249509"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
       </nodes>
       <links>
-       <element srcNodeGUID="9dc55969-f79e-42e5-8c74-6e3320ae62c4" dstNodeGUID="94d8bf50-4506-4533-a2ab-df383bbe49ed">
-        <srcOutputId type="Idx" value="0"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="dac8159c-3c44-409b-8397-24497249fba0" dstNodeGUID="7c1e4192-4347-4a99-9b14-6edb4a4ae8d1">
-        <srcOutputId type="Idx" value="0"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="94d8bf50-4506-4533-a2ab-df383bbe49ed" dstNodeGUID="dac8159c-3c44-409b-8397-24497249fba0">
-        <srcOutputId type="Idx" value="0"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
-       <element srcNodeGUID="766e0935-cf36-46e9-857c-e591308453df" dstNodeGUID="9dc55969-f79e-42e5-8c74-6e3320ae62c4">
-        <srcOutputId type="Idx" value="0"/>
-        <dstInputId type="Idx" value="0"/>
-       </element>
        <element srcNodeGUID="3fa820ae-8677-4692-aa53-0fbcf2ec6b68" dstNodeGUID="766e0935-cf36-46e9-857c-e591308453df">
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="Idx" value="0"/>
        </element>
-       <element srcNodeGUID="7c1e4192-4347-4a99-9b14-6edb4a4ae8d1" dstNodeGUID="12066e11-2716-42b3-be1b-b20a3e73cf45">
+       <element srcNodeGUID="766e0935-cf36-46e9-857c-e591308453df" dstNodeGUID="51ec766a-bb54-4961-a9e8-a02727b7de41">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="51ec766a-bb54-4961-a9e8-a02727b7de41" dstNodeGUID="cfd88f84-080a-4129-85e2-dfe7c1c52f62">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="cfd88f84-080a-4129-85e2-dfe7c1c52f62" dstNodeGUID="9dc55969-f79e-42e5-8c74-6e3320ae62c4">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="0f19d59b-409c-42f0-850a-62946806b8ca" dstNodeGUID="61d7fc3b-f7e7-4018-a405-f26cf1bcf4f4">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="9dc55969-f79e-42e5-8c74-6e3320ae62c4" dstNodeGUID="0f19d59b-409c-42f0-850a-62946806b8ca">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="61d7fc3b-f7e7-4018-a405-f26cf1bcf4f4" dstNodeGUID="94d8bf50-4506-4533-a2ab-df383bbe49ed">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="ac0e8d32-b27d-4144-b41b-669066eb5cfb" dstNodeGUID="37c52d8f-78bf-4b37-a20f-86029397caad">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="8ed61828-377e-46c8-89d9-92bea6b03729" dstNodeGUID="5cbf9ec5-3940-48ed-b3f1-efec9cfe75cb">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="dac8159c-3c44-409b-8397-24497249fba0" dstNodeGUID="ac0e8d32-b27d-4144-b41b-669066eb5cfb">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="37c52d8f-78bf-4b37-a20f-86029397caad" dstNodeGUID="7c1e4192-4347-4a99-9b14-6edb4a4ae8d1">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="7c1e4192-4347-4a99-9b14-6edb4a4ae8d1" dstNodeGUID="8ed61828-377e-46c8-89d9-92bea6b03729">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="5cbf9ec5-3940-48ed-b3f1-efec9cfe75cb" dstNodeGUID="12066e11-2716-42b3-be1b-b20a3e73cf45">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="6613fec0-fe0f-448e-b1fd-6d2a83af0433" dstNodeGUID="e4d5d9e3-7bc1-4b4e-ac29-80fb7d8f57c4">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="94d8bf50-4506-4533-a2ab-df383bbe49ed" dstNodeGUID="6613fec0-fe0f-448e-b1fd-6d2a83af0433">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="e4d5d9e3-7bc1-4b4e-ac29-80fb7d8f57c4" dstNodeGUID="dac8159c-3c44-409b-8397-24497249fba0">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="12066e11-2716-42b3-be1b-b20a3e73cf45" dstNodeGUID="52f6fe9a-4595-4880-bb21-d76a3b69e2d2">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="52f6fe9a-4595-4880-bb21-d76a3b69e2d2" dstNodeGUID="4a78e785-e47b-47ed-9235-d24ecb96e830">
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="Idx" value="0"/>
        </element>
@@ -3518,6 +4715,239 @@
    </element>
    <element elementType="ComponentInstance" guid="24452ac2-dc39-4101-a0d4-2444dd87e78b" name="Camera Proxy" Schematyc::EMPEnv="clientserver" accessor="Private" typeGUID="5403106f-ec17-43cb-b443-665b156f90b5">
     <properties />
+    <extensions />
+    <children />
+   </element>
+   <element elementType="Function" guid="a0ff78d8-bca6-4336-b358-3d096d409115" name="IfInputString" Schematyc::EMPEnv="clientserver">
+    <inputs>
+     <element guid="5656d1a7-2f7d-465b-81f9-9a7e710b734e" name="A" value="">
+      <typeId domain="Env" guid="02b79308-c51c-4841-99ec-c887577217a7"/>
+     </element>
+     <element guid="6a10b14a-6566-4f84-a245-6523492d0080" name="B" value="">
+      <typeId domain="Env" guid="02b79308-c51c-4841-99ec-c887577217a7"/>
+     </element>
+    </inputs>
+    <outputs>
+     <element guid="74fc9229-b38f-4b4e-8699-b8b36e713c65" name="Result" value="false">
+      <typeId domain="Env" guid="03211ee1-b8d3-42a5-bfdc-296fc535fe43"/>
+     </element>
+    </outputs>
+    <userDocumentation author="User" description=""/>
+    <extensions>
+     <Graph>
+      <pos x="525" y="242"/>
+      <nodes>
+       <element key="1c4a852a-c1b9-40ec-82b8-02a76e860b58" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="1c4a852a-c1b9-40ec-82b8-02a76e860b58" objectGUID="">
+         <pos x="385" y="106"/>
+         <functionId domain="Env" guid="86f6ed6b-44e3-4534-b600-37ba398760d5"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="7fe35c39-fb5c-4196-ac18-47725d4a47b6" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="7fe35c39-fb5c-4196-ac18-47725d4a47b6" objectGUID="">
+         <pos x="667" y="107"/>
+         <functionId domain="Env" guid="ff6f2ed1-942b-4726-9f13-b9e711cd28df"/>
+         <inputs>
+          <element value="false">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" typeGUID="12bdfa06-ba95-4e48-bb2d-bb48a7080abc">
+        <value guid="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4">
+         <pos x="-32" y="-33"/>
+        </value>
+       </element>
+       <element key="671e526e-72f4-4339-8929-6c55e242f050" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="671e526e-72f4-4339-8929-6c55e242f050" objectGUID="">
+         <pos x="387" y="-33"/>
+         <functionId domain="Env" guid="86f6ed6b-44e3-4534-b600-37ba398760d5"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="531e5d67-c042-48f8-873f-9407d96a20e8" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="531e5d67-c042-48f8-873f-9407d96a20e8" objectGUID="">
+         <pos x="216" y="259"/>
+         <functionId domain="Env" guid="f7984665-576c-44cb-8bbb-7401365faa7a"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="_ps4">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="37685e2f-be35-4912-a9d1-f76e422d3bbf" typeGUID="f898c51c-717b-408d-aca0-75129b2ec4cf">
+        <value guid="37685e2f-be35-4912-a9d1-f76e422d3bbf">
+         <pos x="808" y="-35"/>
+         <inputs>
+          <element value="false">
+           <key type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="3cd60874-053a-4a67-8e6b-5b31e304abea" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="3cd60874-053a-4a67-8e6b-5b31e304abea" objectGUID="">
+         <pos x="216" y="107"/>
+         <functionId domain="Env" guid="f7984665-576c-44cb-8bbb-7401365faa7a"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="_xbox">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="ce3e929a-3985-4b71-9d56-998afcecdc9d" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="ce3e929a-3985-4b71-9d56-998afcecdc9d" objectGUID="">
+         <pos x="666" y="247"/>
+         <functionId domain="Env" guid="ff6f2ed1-942b-4726-9f13-b9e711cd28df"/>
+         <inputs>
+          <element value="false">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="false">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="f9d0c4f5-1d01-4e71-956c-b324f740cc87" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="f9d0c4f5-1d01-4e71-956c-b324f740cc87" objectGUID="">
+         <pos x="394" y="259"/>
+         <functionId domain="Env" guid="86f6ed6b-44e3-4534-b600-37ba398760d5"/>
+         <inputs>
+          <element value="">
+           <key type="UInt32" value="97"/>
+          </element>
+          <element value="">
+           <key type="UInt32" value="98"/>
+          </element>
+         </inputs>
+        </value>
+       </element>
+      </nodes>
+      <links>
+       <element srcNodeGUID="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" dstNodeGUID="671e526e-72f4-4339-8929-6c55e242f050">
+        <srcOutputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" dstNodeGUID="671e526e-72f4-4339-8929-6c55e242f050">
+        <srcOutputId type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+        <dstInputId type="UInt32" value="98"/>
+       </element>
+       <element srcNodeGUID="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" dstNodeGUID="1c4a852a-c1b9-40ec-82b8-02a76e860b58">
+        <srcOutputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="3cd60874-053a-4a67-8e6b-5b31e304abea" dstNodeGUID="1c4a852a-c1b9-40ec-82b8-02a76e860b58">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="98"/>
+       </element>
+       <element srcNodeGUID="3cd60874-053a-4a67-8e6b-5b31e304abea" dstNodeGUID="1c4a852a-c1b9-40ec-82b8-02a76e860b58">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="531e5d67-c042-48f8-873f-9407d96a20e8" dstNodeGUID="f9d0c4f5-1d01-4e71-956c-b324f740cc87">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="531e5d67-c042-48f8-873f-9407d96a20e8" dstNodeGUID="f9d0c4f5-1d01-4e71-956c-b324f740cc87">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="98"/>
+       </element>
+       <element srcNodeGUID="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" dstNodeGUID="f9d0c4f5-1d01-4e71-956c-b324f740cc87">
+        <srcOutputId type="GUID" value="5656d1a7-2f7d-465b-81f9-9a7e710b734e"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" dstNodeGUID="3cd60874-053a-4a67-8e6b-5b31e304abea">
+        <srcOutputId type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" dstNodeGUID="531e5d67-c042-48f8-873f-9407d96a20e8">
+        <srcOutputId type="GUID" value="6a10b14a-6566-4f84-a245-6523492d0080"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="8dd7b90f-3d9c-41d4-84bb-41ba8804f1c4" dstNodeGUID="531e5d67-c042-48f8-873f-9407d96a20e8">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="f9d0c4f5-1d01-4e71-956c-b324f740cc87" dstNodeGUID="3cd60874-053a-4a67-8e6b-5b31e304abea">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="1c4a852a-c1b9-40ec-82b8-02a76e860b58" dstNodeGUID="671e526e-72f4-4339-8929-6c55e242f050">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="f9d0c4f5-1d01-4e71-956c-b324f740cc87" dstNodeGUID="ce3e929a-3985-4b71-9d56-998afcecdc9d">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="98"/>
+       </element>
+       <element srcNodeGUID="1c4a852a-c1b9-40ec-82b8-02a76e860b58" dstNodeGUID="ce3e929a-3985-4b71-9d56-998afcecdc9d">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="ce3e929a-3985-4b71-9d56-998afcecdc9d" dstNodeGUID="7fe35c39-fb5c-4196-ac18-47725d4a47b6">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="98"/>
+       </element>
+       <element srcNodeGUID="671e526e-72f4-4339-8929-6c55e242f050" dstNodeGUID="7fe35c39-fb5c-4196-ac18-47725d4a47b6">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="UInt32" value="97"/>
+       </element>
+       <element srcNodeGUID="7fe35c39-fb5c-4196-ac18-47725d4a47b6" dstNodeGUID="37685e2f-be35-4912-a9d1-f76e422d3bbf">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="7fe35c39-fb5c-4196-ac18-47725d4a47b6" dstNodeGUID="37685e2f-be35-4912-a9d1-f76e422d3bbf">
+        <srcOutputId type="UInt32" value="7497075"/>
+        <dstInputId type="GUID" value="74fc9229-b38f-4b4e-8699-b8b36e713c65"/>
+       </element>
+       <element srcNodeGUID="671e526e-72f4-4339-8929-6c55e242f050" dstNodeGUID="ce3e929a-3985-4b71-9d56-998afcecdc9d">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="ce3e929a-3985-4b71-9d56-998afcecdc9d" dstNodeGUID="7fe35c39-fb5c-4196-ac18-47725d4a47b6">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+      </links>
+     </Graph>
+    </extensions>
+    <children />
+   </element>
+   <element elementType="Variable" guid="c265a47c-f9e8-47a6-aef6-0871ec24c566" name="Trigger1Held" Schematyc::EMPEnv="clientserver" accessor="Private" bIsArray="false" value="false" baseGUID="" overridePolicy="Default">
+    <typeId domain="Env" guid="03211ee1-b8d3-42a5-bfdc-296fc535fe43"/>
+    <extensions />
+    <children />
+   </element>
+   <element elementType="Variable" guid="531a5f53-f5ec-4df8-9589-85113610649c" name="Trigger2Held" Schematyc::EMPEnv="clientserver" accessor="Private" bIsArray="false" value="false" baseGUID="" overridePolicy="Default">
+    <typeId domain="Env" guid="03211ee1-b8d3-42a5-bfdc-296fc535fe43"/>
     <extensions />
     <children />
    </element>
