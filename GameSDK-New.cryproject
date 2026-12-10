@@ -40,6 +40,7 @@
 		"i_xinput_deadzone_handling": "0",
 		"sv_gamerulesdefault": "schematyc::schematycs::gamerules::singleplayer",
 		"sys_ime": "1",
+		"sys_spec": "4",
         "sys_splashscreen": "Libs/UI/textures/startscreen.tif",
 		"ca_SkeletonEffectsPlayAudioInEngine": "0",
 		"sys_target_platforms": "pc,ps4,xboxone,linux"
