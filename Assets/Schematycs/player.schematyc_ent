@@ -1227,7 +1227,7 @@
        <element element="0.24670684"/>
       </position>
      </translation>
-     <rotation x="-16.818306" y="1.0698833" z="3.2541773"/>
+     <rotation x="-16.818306" y="1.0698833" z="3.2541778"/>
      <scale>
       <element element="1"/>
       <element element="0.99999994"/>
@@ -3513,6 +3513,11 @@
    </element>
    <element elementType="Variable" guid="c4e15c18-94f6-4f66-964c-4f14e4fbfa0e" name="DefaultTeamCharacter" Schematyc::EMPEnv="clientserver" accessor="Public" bIsArray="false" value="Objects/characters/human/sdk_player/sdk_player.cdf" baseGUID="" overridePolicy="Default">
     <typeId domain="Env" guid="cb3189c1-92de-4851-b26a-22894ec039b0"/>
+    <extensions />
+    <children />
+   </element>
+   <element elementType="ComponentInstance" guid="24452ac2-dc39-4101-a0d4-2444dd87e78b" name="Camera Proxy" Schematyc::EMPEnv="clientserver" accessor="Private" typeGUID="5403106f-ec17-43cb-b443-665b156f90b5">
+    <properties />
     <extensions />
     <children />
    </element>

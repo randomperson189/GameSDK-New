@@ -3,10 +3,19 @@
 #pragma once
 
 #include <CryEntitySystem/IEntitySystem.h>
+#include <DefaultComponents/Cameras/CameraComponent.h>
 
-////////////////////////////////////////////////////////
-// Spawn point
-////////////////////////////////////////////////////////
+#include <IViewSystem.h>
+
+#include <vector>
+
+struct ViewProxy
+{
+	Cry::DefaultComponents::CCameraComponent* cameraComponent;
+	IEntity* entity;
+	IView* view;
+};
+
 class CCameraProxyComponent final : public IEntityComponent
 {
 public:
@@ -24,8 +33,10 @@ public:
 	{
 		desc.SetGUID("{5403106F-EC17-43CB-B443-665B156F90B5}"_cry_guid);
 		desc.SetEditorCategory("Game");
-		desc.SetLabel("CameraProxy");
+		desc.SetLabel("Camera Proxy");
 		desc.SetDescription("Camera Proxy Component");
 		desc.SetComponentFlags({ IEntityComponent::EFlags::Singleton });
 	}
+
+	std::vector<ViewProxy> viewProxies;
 };

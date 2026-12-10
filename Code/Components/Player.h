@@ -6,18 +6,19 @@
 #include <array>
 #include <numeric>
 
+#include <CrySchematyc/Utils/EnumFlags.h>
+#include <CrySchematyc/Reflection/TypeDesc.h>
 #include <CryEntitySystem/IEntityComponent.h>
 #include <CryMath/Cry_Camera.h>
 
 #include <ICryMannequin.h>
-#include <CrySchematyc/Utils/EnumFlags.h>
+#include <IViewSystem.h>
 
 #include <DefaultComponents/Cameras/CameraComponent.h>
 #include <DefaultComponents/Physics/CharacterControllerComponent.h>
 #include <DefaultComponents/Geometry/AdvancedAnimationComponent.h>
 #include <DefaultComponents/Input/InputComponent.h>
 #include <DefaultComponents/Audio/ListenerComponent.h>
-#include <CrySchematyc/Reflection/TypeDesc.h>
 
 enum EPlayerScopes : uint32
 {

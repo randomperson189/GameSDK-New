@@ -5,6 +5,7 @@
 #include "GamePlugin.h"
 #include "Weapon.h"
 #include "Item.h"
+#include "CameraProxy.h"
 
 #include <CryRenderer/IRenderAuxGeom.h>
 #include <CrySchematyc/Env/Elements/EnvComponent.h>
@@ -616,25 +617,7 @@ void CPlayerComponent::ProcessEvent(const SEntityEvent& event)
 
 		if (IsLocalClient())
 		{
-			if (m_pCameraComponent->GetFieldOfView().ToDegrees() != currentFOV.ToDegrees())
-			{
-				// Use a material effect FlowGraph to set view to the proxy entity
-				TMFXEffectId fx = gEnv->pMaterialEffects->GetEffectIdByName("cameraproxy", "setviewproxy");
-
-				SMFXRunTimeEffectParams fxParams;
-				fxParams.playflags |= eMFXPF_Disable_Delay;
-				fxParams.pos = m_pCameraComponent->GetWorldTransformMatrix().GetTranslation();
-
-				gEnv->pMaterialEffects->ExecuteEffect(fx, fxParams);
-
-				SMFXCustomParamValue fov;
-				fov.fValue = m_pCameraComponent->GetFieldOfView().ToDegrees();
-
-				// Use Intensity parameter to pass fov value
-				gEnv->pMaterialEffects->SetCustomParameter(fx, "Intensity", fov);
-
-				currentFOV = m_pCameraComponent->GetFieldOfView();
-			}
+			
 		}
 
 		/*elapsedTime += frameTime;
@@ -1037,12 +1020,6 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 	if (m_pCameraComponent) 
 	{
 		m_pCameraComponent->SetTransformMatrix(localTransform);
-
-		if (IEntity* pViewProxyEntity = gEnv->pEntitySystem->GetEntity(m_pViewProxy))
-		{
-			// TODO: Move this to ViewProxy Component so it can support different camera components
-			pViewProxyEntity->SetPosRotScale(m_pCameraComponent->GetWorldTransformMatrix().GetTranslation(), (Quat)m_pCameraComponent->GetWorldTransformMatrix(), Vec3(1, 1, 1), EntityTransformationFlagsMask());
-		}
 	}
 	if (m_pAudioListenerComponent)
 	{
@@ -1949,36 +1926,14 @@ void CPlayerComponent::Revive(const Matrix34& transform)
 
 	if (IsLocalClient())
 	{
-		// Create the view proxy entity
-		if (!gEnv->pEntitySystem->GetEntity(m_pViewProxy))
+		// Set active view to the first camera component's view proxy
+		if (CCameraProxyComponent* testComponent = m_pEntity->GetOrCreateComponent<CCameraProxyComponent>())
 		{
-			SEntitySpawnParams spawnParams;
-			spawnParams.pClass = gEnv->pEntitySystem->GetClassRegistry()->GetDefaultClass();
-			spawnParams.sName = "ViewProxy";
-			spawnParams.vPosition = m_pCameraComponent->GetWorldTransformMatrix().GetTranslation();
-			spawnParams.qRotation = (Quat)m_pCameraComponent->GetWorldTransformMatrix();
-
-			// Spawn the weapon on the server
-			if (IEntity* pEntity = gEnv->pEntitySystem->SpawnEntity(spawnParams))
+			if (&testComponent->viewProxies[0] != nullptr)
 			{
-				m_pViewProxy = pEntity->GetId();
+				gEnv->pGameFramework->GetIViewSystem()->SetActiveView(testComponent->viewProxies[0].view);
 			}
 		}
-
-		// Use a material effect FlowGraph to set view to the proxy entity
-		TMFXEffectId fx = gEnv->pMaterialEffects->GetEffectIdByName("cameraproxy", "setviewproxy");
-
-		SMFXRunTimeEffectParams fxParams;
-		fxParams.playflags |= eMFXPF_Disable_Delay;
-		fxParams.pos = m_pCameraComponent->GetWorldTransformMatrix().GetTranslation();
-
-		gEnv->pMaterialEffects->ExecuteEffect(fx, fxParams);
-
-		SMFXCustomParamValue fov;
-		fov.fValue = m_pCameraComponent->GetFieldOfView().ToDegrees();
-
-		// Use Intensity parameter to pass fov value
-		gEnv->pMaterialEffects->SetCustomParameter(fx, "Intensity", fov);
 	}
 
 	if (Schematyc::IObject* const pSchematycObject = m_pEntity->GetSchematycObject())

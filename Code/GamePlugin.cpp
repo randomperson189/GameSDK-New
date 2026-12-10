@@ -8,9 +8,12 @@
 #include <CrySchematyc/Env/IEnvRegistry.h>
 #include <CrySchematyc/Env/EnvPackage.h>
 #include <CrySchematyc/Utils/SharedString.h>
+#include <CryCore/Platform/IPlatformOS.h>
 
+#include <IPlayerProfiles.h>
 #include <IGameObjectSystem.h>
 #include <IGameObject.h>
+#include <CryAction.h>
 
 // Included only once per DLL module.
 #include <CryCore/Platform/platform_impl.inl>
@@ -59,6 +62,17 @@ void CGamePlugin::OnSystemEvent(ESystemEvent event, UINT_PTR wparam, UINT_PTR lp
 		{
 			// Listen for client connection events, in order to create the local player
 			gEnv->pGameFramework->AddNetworkedClientListener(*this);
+
+			gEnv->pSystem->GetPlatformOS()->UserDoSignIn(0); // sign in the default user
+
+			bool bFirstTime;
+			gEnv->pGameFramework->GetIPlayerProfileManager()->LoginUser("User", bFirstTime);
+			gEnv->pGameFramework->GetIPlayerProfileManager()->ActivateProfile("User", "default");
+
+			if (!gEnv->IsDedicated())
+			{
+				gEnv->pGameFramework->InitGameType(false, false);
+			}
 
 			IProceduralClipFactory& proceduralClipFactory = gEnv->pGameFramework->GetMannequinInterface().GetProceduralClipFactory();
 			mannequin::RegisterProceduralClipsForModule(proceduralClipFactory);
