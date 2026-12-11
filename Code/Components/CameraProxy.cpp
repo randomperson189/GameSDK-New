@@ -83,10 +83,10 @@ void CCameraProxyComponent::ProcessEvent(const SEntityEvent& event)
 	{
 		for (ViewProxy& proxy : viewProxies)
 		{
-			// Synchronize transform.
+			// Synchronize transform
 			proxy.entity->SetWorldTM(proxy.cameraComponent->GetWorldTransformMatrix());
 
-			// Synchronize FOV.
+			// Synchronize FOV
 			SViewParams params = *proxy.view->GetCurrentParams();
 			params.fov = proxy.cameraComponent->GetFieldOfView().ToRadians();
 			proxy.view->SetCurrentParams(params);

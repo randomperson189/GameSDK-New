@@ -1948,6 +1948,10 @@ void CPlayerComponent::Revive(const Matrix34& transform)
 			if (&testComponent->viewProxies[0] != nullptr)
 			{
 				gEnv->pGameFramework->GetIViewSystem()->SetActiveView(testComponent->viewProxies[0].view);
+
+				SViewParams params = *testComponent->viewProxies[0].view->GetCurrentParams();
+				params.blend = false;
+				testComponent->viewProxies[0].view->SetCurrentParams(params);
 			}
 		}
 	}
