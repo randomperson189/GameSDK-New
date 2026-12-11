@@ -64,7 +64,8 @@ void CTeamComponent::ProcessEvent(const SEntityEvent & event)
 	{
 	case Cry::Entity::EEvent::Initialize:
 	{
-		TeamChanged();
+		if (m_team != ETeam::None)
+			TeamChanged();
 	}
 	break;
 	case Cry::Entity::EEvent::EditorPropertyChanged:
