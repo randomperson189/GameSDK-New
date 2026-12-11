@@ -1735,11 +1735,11 @@ bool CPlayerComponent::RemoteDieOnServer(RemoteBlankParams&& params, INetChannel
 
 	for (EntityId id : m_pInventoryComponent->m_pItems)
 	{
-		if (gEnv->pEntitySystem->GetEntity(id))
+		if (IEntity* pEntity = gEnv->pEntitySystem->GetEntity(id))
 		{
 			gEnv->pEntitySystem->RemoveEntity(id);
 
-			CryLogAlways("REMOVED ALL WEAPONS");
+			CryLogAlways("REMOVED %s FROM INVENTORY", pEntity->GetName());
 		}
 	}
 

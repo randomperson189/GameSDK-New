@@ -24,7 +24,7 @@
     <userDocumentation author="User" description=""/>
     <extensions>
      <Graph>
-      <pos x="139" y="-154"/>
+      <pos x="139" y="-153"/>
       <nodes>
        <element key="d54510eb-ae5b-4077-8244-6d80da855abf" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
         <value guid="d54510eb-ae5b-4077-8244-6d80da855abf" objectGUID="">
@@ -955,7 +955,7 @@
           <element value="0">
            <key type="Idx" value="1"/>
           </element>
-          <element value="0.001">
+          <element value="0.00075000001">
            <key type="GUID" value="8730f2cf-32b7-47a7-a7bf-29ea1fc8938f"/>
           </element>
          </inputs>
@@ -1149,7 +1149,7 @@
           <element value="0">
            <key type="Idx" value="1"/>
           </element>
-          <element value="0.0020000001">
+          <element value="0.0015">
            <key type="GUID" value="8730f2cf-32b7-47a7-a7bf-29ea1fc8938f"/>
           </element>
          </inputs>

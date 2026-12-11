@@ -194,7 +194,7 @@ public:
 		desc.AddMember(&CPlayerComponent::m_moveSpeedCrouching, 'mspc', "MoveSpeedCrouching", "Move Speed Crouching", "Speed of the player when crouching", 2.0f);
 		desc.AddMember(&CPlayerComponent::m_moveSpeedSprinting, 'msps', "MoveSpeedSprinting", "Move Speed Sprinting", "Speed of the player when sprinting", 8.44f);
 
-		desc.AddMember(&CPlayerComponent::m_rotationSpeedMouse, 'rspm', "RotationSpeedMouse", "Rotation Speed Mouse", "Speed at which the player rotates with mouse", 0.002f);
+		desc.AddMember(&CPlayerComponent::m_rotationSpeedMouse, 'rspm', "RotationSpeedMouse", "Rotation Speed Mouse", "Speed at which the player rotates with mouse", 0.0015f);
 		desc.AddMember(&CPlayerComponent::m_rotationSpeedController, 'rspc', "RotationSpeedController", "Rotation Speed Controller", "Speed at which the player rotates with controller", 3.0f);
 		desc.AddMember(&CPlayerComponent::m_rotationLimitsMinPitch, 'minp', "RotationLimitsMinPitch", "Rotation Limits Min Pitch", "Minimum rotation pitch limit", -0.84f);
 		desc.AddMember(&CPlayerComponent::m_rotationLimitsMaxPitch, 'maxp', "RotationLimitsMaxPitch", "Rotation Limits Max Pitch", "Maximum rotation pitch limit", 1.5f);
@@ -305,7 +305,7 @@ protected:
 	Vec2 m_controllerDeltaRotation;
 	MovingAverage<Vec2, 10> m_mouseDeltaSmoothingFilter;
 
-	float m_rotationSpeedMouse = 0.002f;
+	float m_rotationSpeedMouse = 0.0015f;
 	float m_rotationSpeedController = 3.0f;
 	float m_rotationLimitsMinPitch = -0.84f;
 	float m_rotationLimitsMaxPitch = 1.5f;

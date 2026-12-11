@@ -1946,7 +1946,7 @@
     </children>
    </element>
    <element elementType="ComponentInstance" guid="49480795-1c51-4ee3-928f-e4678b5a9e5f" name="CPlayerComponent" Schematyc::EMPEnv="clientserver" accessor="Public" typeGUID="63f4c0c6-32af-4acb-8fb0-57d45dd14725">
-    <properties MoveSpeedWalking="4" MoveSpeedCrouching="2.5" MoveSpeedSprinting="8.4399996" RotationSpeedMouse="0.0020000001" RotationSpeedController="3" RotationLimitsMinPitch="-1.5" RotationLimitsMaxPitch="1.5" JumpHeight="5" BaseViewHeight="1.4" BaseViewHeightCrouching="0.875" TorsoViewHeight="0.34999999" DefaultWeapon="schematyc::schematycs::weapons::pistol" DefaultWeapon2="schematyc::schematycs::weapons::shotgun"/>
+    <properties MoveSpeedWalking="4" MoveSpeedCrouching="2.5" MoveSpeedSprinting="8.4399996" RotationSpeedMouse="0.0015" RotationSpeedController="3" RotationLimitsMinPitch="-1.5" RotationLimitsMaxPitch="1.5" JumpHeight="5" BaseViewHeight="1.4" BaseViewHeightCrouching="0.875" TorsoViewHeight="0.34999999" DefaultWeapon="schematyc::schematycs::weapons::pistol" DefaultWeapon2="schematyc::schematycs::weapons::shotgun"/>
     <extensions />
     <children />
    </element>
@@ -1977,16 +1977,16 @@
     <transform>
      <translation>
       <position>
-       <element element="1.2223608e-10"/>
-       <element element="-0.0013999963"/>
-       <element element="1.7499971"/>
+       <element element="-7.0082025e-09"/>
+       <element element="-0.009973648"/>
+       <element element="1.7498578"/>
       </position>
      </translation>
-     <rotation x="0.22918308" y="2.0010321e-08" z="3.4150946e-06"/>
+     <rotation x="1.6329296" y="-1.1539282e-06" z="0"/>
      <scale>
       <element element="1"/>
-      <element element="1"/>
-      <element element="1"/>
+      <element element="0.99999988"/>
+      <element element="0.99999994"/>
      </scale>
     </transform>
     <properties Type="Default" Active="false" NearPlane="0.1" FarPlane="8000" FieldOfView="0.95993108"/>
@@ -2034,16 +2034,16 @@
     <transform>
      <translation>
       <position>
-       <element element="-0.023496266"/>
-       <element element="-0.15161708"/>
-       <element element="0.12781489"/>
+       <element element="-0.023564521"/>
+       <element element="-0.12042361"/>
+       <element element="0.12448061"/>
       </position>
      </translation>
-     <rotation x="2.1724374" y="-0.048510458" z="3.4250107"/>
+     <rotation x="3.573158" y="-0.1298046" z="3.4239919"/>
      <scale>
       <element element="1"/>
       <element element="0.99999994"/>
-      <element element="0.99999994"/>
+      <element element="1"/>
      </scale>
     </transform>
     <properties Type="None" Character="Objects/Characters/human/sdk_player/sdk_player.cdf" Material="" DatabasePath="Animations/Mannequin/ADB/playerAnims1P.adb" ControllerDefPath="Animations/Mannequin/ADB/playerControllerDefs.xml" DefaultScope="Char1P" DefaultFragment="" AnimDriven="true" GroundAlign="false">
