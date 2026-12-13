@@ -1017,7 +1017,7 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 			localTransform.SetTranslation(finalOffset);
 
 			// Apply additive camera animation
-			if (ICharacterInstance *pCharacter = m_pAnimationComponent1P->GetCharacter())
+			/*if (ICharacterInstance *pCharacter = m_pAnimationComponent1P->GetCharacter())
 			{
 				const QuatT& animatedTransform = pCharacter->GetISkeletonPose()->GetAbsJointByID(m_cameraJointId1P);
 				const QuatT& referenceTransform = pCharacter->GetIDefaultSkeleton().GetDefaultAbsJointByID(m_cameraJointId1P);
@@ -1041,7 +1041,7 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 
 				// Write rotation back into the transform
 				localTransform.SetRotation33(currentRotation);
-			}
+			}*/
 
 			// Apply view bobbing
 			if (!m_pCharacterController->IsOnGround())
