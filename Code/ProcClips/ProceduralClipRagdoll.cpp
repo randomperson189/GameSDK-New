@@ -16,6 +16,7 @@ History:
 
 #include "ProceduralContextRagdoll.h"
 #include <CrySerialization/IArchive.h>
+#include <CryMath/Random.h>
 
 struct SRagdollParams : public IProceduralParams
 {
