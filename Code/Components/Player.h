@@ -294,7 +294,8 @@ public:
 	CInventoryComponent* m_pInventoryComponent = nullptr;
 protected:
 	Cry::DefaultComponents::CInputComponent* m_pInputComponent = nullptr;
-	Cry::Audio::DefaultComponents::CListenerComponent* m_pAudioListenerComponent = nullptr;
+	// Audio listener component isn't needed here as it is managed by ViewSystem in CryAction
+	//Cry::Audio::DefaultComponents::CListenerComponent* m_pAudioListenerComponent = nullptr;
 
 	FragmentID m_idleFragmentId;
 	FragmentID m_walkFragmentId;

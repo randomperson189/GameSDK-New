@@ -316,9 +316,6 @@ void CPlayerComponent::InitializeLocalPlayer()
 
 	m_pCameraComponent->Activate();
 
-	// Create the audio listener component.
-	m_pAudioListenerComponent = m_pEntity->GetOrCreateComponent<Cry::Audio::DefaultComponents::CListenerComponent>();
-
 	// Get the input component, wraps access to action mapping so we can easily get callbacks when inputs are triggered
 	m_pInputComponent = m_pEntity->GetOrCreateComponent<Cry::DefaultComponents::CInputComponent>();
 
@@ -1150,10 +1147,6 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 	{
 		m_pCameraComponent->SetTransformMatrix(localTransform);
 	}
-	if (m_pAudioListenerComponent)
-	{
-		m_pAudioListenerComponent->SetTransformMatrix(m_pCameraComponent->GetTransform());
-	}
 
 	// Align ViewModel to player camera
 	if (ICharacterInstance* pCharacter = m_pAnimationComponent1P->GetCharacter())
@@ -1181,7 +1174,7 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 		}
 	}
 
-	if (!m_pCameraComponent || !m_pAudioListenerComponent)
+	if (!m_pCameraComponent)
 	{
 		gEnv->pRenderer->GetIRenderAuxGeom()->Draw2dLabel(50.0f, 50.0f, 1.5f, Col_Orange, false, "Player Schematyc was edited, please reopen the level if player isn't working propely");
 	}

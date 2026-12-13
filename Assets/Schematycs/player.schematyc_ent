@@ -1082,7 +1082,7 @@
        <element element="2.2467127"/>
       </position>
      </translation>
-     <rotation x="-7.1332984" y="3.4791272e-05" z="-1.0245284e-05"/>
+     <rotation x="-7.1332984" y="3.4791268e-05" z="-1.0245284e-05"/>
      <scale>
       <element element="1"/>
       <element element="1"/>
@@ -1121,15 +1121,6 @@
     <extensions />
     <children />
    </element>
-   <element elementType="ComponentInstance" guid="2456bfc1-a00a-4477-a44f-74b44c60a2a4" name="Listener" Schematyc::EMPEnv="clientserver" accessor="Public" typeGUID="bae91d5c-8cfb-40b2-8397-f5a9eedb9ac4">
-    <properties>
-     <listener name="Default Listener">
-      <offset x="0" y="0" z="0"/>
-     </listener>
-    </properties>
-    <extensions />
-    <children />
-   </element>
    <element elementType="ComponentInstance" guid="be818e39-4e83-4160-9e1b-54e9ded4ef74" name="Advanced Animations 1P" Schematyc::EMPEnv="clientserver" accessor="Public" typeGUID="3cd5ddc5-ee15-437f-a997-79c2391537fe">
     <transform>
      <translation>
@@ -1139,7 +1130,7 @@
        <element element="0.65715444"/>
       </position>
      </translation>
-     <rotation x="-5.1769896" y="0.39056742" z="3.4030325"/>
+     <rotation x="-5.1769896" y="0.39056739" z="3.4030325"/>
      <scale>
       <element element="1"/>
       <element element="0.99999994"/>
