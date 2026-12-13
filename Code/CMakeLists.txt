@@ -119,8 +119,10 @@ add_sources("Weapons_uber.cpp"
     PROJECTS GameSDK-New
     SOURCE_GROUP "Components\\\\Weapons"
 		"Components/Weapons/Pistol.cpp"
+		"Components/Weapons/Rifle.cpp"
 		"Components/Weapons/Shotgun.cpp"
 		"Components/Weapons/Pistol.h"
+		"Components/Weapons/Rifle.h"
 		"Components/Weapons/Shotgun.h"
 )
 add_sources("FlowNodes_uber.cpp"
