@@ -24,7 +24,7 @@
     <userDocumentation author="User" description=""/>
     <extensions>
      <Graph>
-      <pos x="313" y="204"/>
+      <pos x="303" y="-367"/>
       <nodes>
        <element key="2204abfd-21cc-4023-88bb-bec266751202" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="2204abfd-21cc-4023-88bb-bec266751202" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
@@ -196,6 +196,12 @@
            <key type="UInt32" value="1952540526"/>
           </element>
          </inputs>
+        </value>
+       </element>
+       <element key="9587f356-4f37-43c4-a1c0-3b5c284b5d0b" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="9587f356-4f37-43c4-a1c0-3b5c284b5d0b" objectGUID="b927ce68-5415-4aec-8aac-b3040704f7aa">
+         <pos x="247" y="-454"/>
+         <functionId domain="Env" guid="b7fdcc03-6312-4795-8d00-d63f3381bfbc"/>
         </value>
        </element>
        <element key="cee02783-994d-43dc-bc5c-a68db2092854" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -486,6 +492,12 @@
         <value guid="01d24c93-8455-4a58-a6f2-0ca1094d4b74" objectGUID="560e8591-429f-4caa-ab74-0efef52c5119">
          <pos x="250" y="2907"/>
          <functionId domain="Env" guid="ca5f3864-29f9-41d4-8999-941e8804da75"/>
+        </value>
+       </element>
+       <element key="fa0b62da-89d4-4a9d-920d-362e52c027ca" typeGUID="ad2aee64-0a60-4469-8ec7-38b4b720d30c">
+        <value guid="fa0b62da-89d4-4a9d-920d-362e52c027ca" objectGUID="49480795-1c51-4ee3-928f-e4678b5a9e5f">
+         <pos x="-32" y="-453"/>
+         <signalId domain="Env" guid="131dbb47-e8ff-433e-8597-3eae7282c3b7"/>
         </value>
        </element>
        <element key="2631a451-c3dd-4b38-a696-3518854f7324" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
@@ -1012,6 +1024,10 @@
         <srcOutputId type="UInt32" value="7497075"/>
         <dstInputId type="UInt32" value="116"/>
        </element>
+       <element srcNodeGUID="fa0b62da-89d4-4a9d-920d-362e52c027ca" dstNodeGUID="9587f356-4f37-43c4-a1c0-3b5c284b5d0b">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
       </links>
      </Graph>
     </extensions>
@@ -1061,14 +1077,14 @@
     <transform>
      <translation>
       <position>
-       <element element="2.408214e-06"/>
-       <element element="0.050745081"/>
-       <element element="1.7462996"/>
+       <element element="-3.5762787e-07"/>
+       <element element="-3.9690399"/>
+       <element element="2.2467127"/>
       </position>
      </translation>
-     <rotation x="-8.3364639" y="0.00038761311" z="-7.4278294e-05"/>
+     <rotation x="-7.1332984" y="3.4791272e-05" z="-1.0245284e-05"/>
      <scale>
-      <element element="1.0000001"/>
+      <element element="1"/>
       <element element="1"/>
       <element element="1"/>
      </scale>
@@ -1118,14 +1134,14 @@
     <transform>
      <translation>
       <position>
-       <element element="-0.023573345"/>
-       <element element="-0.33942574"/>
-       <element element="0.16458642"/>
+       <element element="-0.023497656"/>
+       <element element="-4.3258948"/>
+       <element element="0.65715444"/>
       </position>
      </translation>
-     <rotation x="-6.3785648" y="0.46496278" z="3.3947692"/>
+     <rotation x="-5.1769896" y="0.39056742" z="3.4030325"/>
      <scale>
-      <element element="0.99999994"/>
+      <element element="1"/>
       <element element="0.99999994"/>
       <element element="0.99999994"/>
      </scale>
@@ -5879,6 +5895,30 @@
       </links>
      </Graph>
     </extensions>
+    <children />
+   </element>
+   <element elementType="ComponentInstance" guid="b927ce68-5415-4aec-8aac-b3040704f7aa" name="LandSound" Schematyc::EMPEnv="clientserver" accessor="Private" typeGUID="672f0641-004e-4300-b4f7-764b70cc4da0">
+    <transform>
+     <translation>
+      <position>
+       <element element="0"/>
+       <element element="0"/>
+       <element element="0"/>
+      </position>
+     </translation>
+     <rotation x="0" y="-0" z="0"/>
+     <scale>
+      <element element="1"/>
+      <element element="1"/>
+      <element element="1"/>
+     </scale>
+    </transform>
+    <properties>
+     <play autoPlay="false" playTrigger="Play_c_player_fol_bodyfall"/>
+     <stop canStop="false"/>
+     <debug drawPlayTriggerRadius="false"/>
+    </properties>
+    <extensions />
     <children />
    </element>
   </children>

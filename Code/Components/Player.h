@@ -319,6 +319,9 @@ protected:
 
 	float m_currentBaseViewHeight = 0.0f;
 
+	float m_bobCycle = 0.0f;
+	Vec3 m_bobOffset = Vec3(ZERO);
+
 public:
 	bool m_bIsThirdPersonCamera = false;
 protected:
@@ -362,7 +365,7 @@ protected:
 	float m_horizontalAngularVelocity;
 	MovingAverage<float, 10> m_averagedHorizontalAngularVelocity;
 
-	float m_currentMoveSpeed;
+	float m_targetMoveSpeed;
 	float m_moveSpeedWalking = 4.0f;
 	float m_moveSpeedCrouching = 2.0f;
 	float m_moveSpeedSprinting = 8.44f;
@@ -384,6 +387,8 @@ protected:
 
 	EntityId m_pVehicleEntity;
 
+	bool m_bHasLanded = true;
+
 	/*float fromValue = 0.0f;
 	float toValue = 100.0f;
 
@@ -392,6 +397,7 @@ protected:
 
 public:
 	void Jump();
+	void Land();
 
 	void StartShoot();
 	void StopShoot();
@@ -421,14 +427,14 @@ public:
 	Schematyc::ExplicitEntityId GetActiveWeapon();
 
 	// Set functions for reflected component values
-	void SetMoveSpeed(float moveSpeed) { m_currentMoveSpeed = moveSpeed; };
+	void SetMoveSpeed(float moveSpeed) { m_targetMoveSpeed = moveSpeed; };
 	void SetRotationSpeedMouse(float rotationSpeed) { m_rotationSpeedMouse = rotationSpeed; };
 	void SetRotationSpeedController(float rotationSpeed) { m_rotationSpeedController = rotationSpeed; };
 	void SetRotationLimits(float minPitch, float maxPitch) { m_rotationLimitsMinPitch = minPitch; m_rotationLimitsMaxPitch = maxPitch; };
 	void SetJumpHeight(float jumpHeight) { m_jumpHeight = jumpHeight; };
 
 	// Get functions for reflected component values
-	float GetMoveSpeed() { return m_currentMoveSpeed; };
+	float GetMoveSpeed() { return m_targetMoveSpeed; };
 	float GetRotationSpeedMouse() { return m_rotationSpeedMouse; };
 	float GetRotationSpeedController() { return m_rotationSpeedController; };
 	void GetRotationLimits(float& minPitch, float& maxPitch) { minPitch = m_rotationLimitsMinPitch; maxPitch = m_rotationLimitsMaxPitch; };
@@ -470,5 +476,10 @@ public:
 		SNoWeapons(Schematyc::CSharedString weaponanimcodename) : pWeaponAnimCodeName(Schematyc::CSharedString(weaponanimcodename)) {}
 
 		Schematyc::CSharedString pWeaponAnimCodeName;
+	};
+
+	struct SLanded
+	{
+		SLanded() = default;
 	};
 };

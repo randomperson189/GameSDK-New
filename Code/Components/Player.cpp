@@ -15,6 +15,7 @@
 #include <CryNetwork/Rmi.h>
 #include <CryCore/Platform/IPlatformOS.h>
 #include <CryAction/IMaterialEffects.h>
+#include <CryGame/GameUtils.h>
 
 #include <cmath>
 
@@ -215,6 +216,7 @@ namespace
 			componentScope.Register(SCHEMATYC_MAKE_ENV_SIGNAL(CPlayerComponent::SInitializeLocalPlayer));
 			componentScope.Register(SCHEMATYC_MAKE_ENV_SIGNAL(CPlayerComponent::SRevive));
 			componentScope.Register(SCHEMATYC_MAKE_ENV_SIGNAL(CPlayerComponent::SNoWeapons));
+			componentScope.Register(SCHEMATYC_MAKE_ENV_SIGNAL(CPlayerComponent::SLanded));
 		}
 	}
 
@@ -238,6 +240,12 @@ static void ReflectType(Schematyc::CTypeDesc<CPlayerComponent::SNoWeapons>& desc
 	desc.SetGUID("{E3D134B9-7FE1-4EE0-B488-48264518A169}"_cry_guid);
 	desc.SetLabel("No Weapons");
 	desc.AddMember(&CPlayerComponent::SNoWeapons::pWeaponAnimCodeName, 'acn', "AnimCodeName", "Animation Code Name", "Weapon name in animation code (e.g. Mannequin tags and fragments)", "Weapon Code Name");
+}
+
+static void ReflectType(Schematyc::CTypeDesc<CPlayerComponent::SLanded>& desc)
+{
+	desc.SetGUID("{131DBB47-E8FF-433E-8597-3EAE7282C3B7}"_cry_guid);
+	desc.SetLabel("Landed");
 }
 
 void CPlayerComponent::Initialize()
@@ -649,6 +657,20 @@ void CPlayerComponent::ProcessEvent(const SEntityEvent& event)
 			waterHeight, feetPos.z, camPos.z, blendedZ, swimBlend, dynamics.bSwimming
 		);*/
 
+		if (m_pCharacterController->IsOnGround())
+		{
+			if (!m_bHasLanded)
+			{
+				Land();
+
+				m_bHasLanded = true;
+			}
+		}
+		else
+		{
+			m_bHasLanded = false;
+		}
+
 		// Only spawn weapon after we have finished revive function
 		if (IsServer())
 		{
@@ -800,7 +822,7 @@ void CPlayerComponent::UpdateMovementRequest(float frameTime)
 			if (m_pCameraComponent)
 			{
 				// Swimming movement: rotate input by camera rotation (includes pitch) for 3D swimming
-				finalVelocity = Quat(CCamera::CreateOrientationYPR(ypr)) * input * m_currentMoveSpeed;
+				finalVelocity = Quat(CCamera::CreateOrientationYPR(ypr)) * input * m_targetMoveSpeed;
 			}
 		}
 		else
@@ -809,7 +831,7 @@ void CPlayerComponent::UpdateMovementRequest(float frameTime)
 			ypr.z = 0;
 
 			// Land movement: rotate input by entity rotation (XY only)
-			finalVelocity = Quat(CCamera::CreateOrientationYPR(ypr)) * input * m_currentMoveSpeed;
+			finalVelocity = Quat(CCamera::CreateOrientationYPR(ypr)) * input * m_targetMoveSpeed;
 		}
 
 		m_pCharacterController->SetVelocity(finalVelocity);
@@ -996,6 +1018,97 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 		{
 			Vec3 finalOffset = Vec3(0, 0, m_currentBaseViewHeight) + (localTransform.GetColumn2() * m_torsoViewHeight);
 			localTransform.SetTranslation(finalOffset);
+
+			// Apply additive camera animation
+			/*if (ICharacterInstance *pCharacter = m_pAnimationComponent1P->GetCharacter())
+			{
+				const QuatT& animatedTransform = pCharacter->GetISkeletonPose()->GetAbsJointByID(m_cameraJointId1P);
+				const QuatT& referenceTransform = pCharacter->GetIDefaultSkeleton().GetDefaultAbsJointByID(m_cameraJointId1P);
+
+				QuatT delta = animatedTransform * referenceTransform.GetInverted();
+
+				// Apply animation-driven camera offset
+				finalOffset += delta.t;
+
+				localTransform.SetTranslation(finalOffset);
+
+				// Extract current camera rotation
+				Matrix33 currentRotation;
+				localTransform.GetRotation33(currentRotation);
+
+				// Convert animation delta to a rotation matrix
+				Matrix33 animationRotation(delta.q);
+
+				// Apply additive animation rotation
+				currentRotation = currentRotation * animationRotation;
+
+				// Write rotation back into the transform
+				localTransform.SetRotation33(currentRotation);
+			}*/
+
+			// Apply view bobbing
+			if (!m_pCharacterController->IsOnGround())
+			{
+				m_bobCycle = 0.0f;
+				Interpolate(m_bobOffset, Vec3(ZERO), 3.95f, frameTime);
+			}
+			else
+			{
+				const float speed = m_pCharacterController->GetVelocity().GetLength2D();
+				const float standSpeed = m_moveSpeedWalking;
+
+				if (standSpeed <= 0.001f)
+					return;
+
+				const bool sprinting = m_targetMoveSpeed == m_moveSpeedSprinting;
+
+				// Bob settings
+				constexpr float headBod = 0.1f;
+				float speedToBobFactor = g_pGameCVars->cl_speedToBobFactor;
+				float bobSprintMultiplier = g_pGameCVars->cl_bobSprintMultiplier;
+
+				const float sprintMultiplier = sprinting ? bobSprintMultiplier : 1.0f;
+
+				// Calculate speed multiplier
+				float speedMul = speed / standSpeed * 1.1f;
+				speedMul = min(1.5f, speedMul);
+
+				// Calculate bobbing dimensions
+				const float bobWidth = g_pGameCVars->cl_bobWidth * sprintMultiplier;
+				const float bobHeight = g_pGameCVars->cl_bobHeight * sprintMultiplier;
+
+				const float kBobWidth = bobWidth * speedMul;
+				const float kBobHeight = bobHeight * speedMul;
+
+				// Advance bob cycle using maximum movement speed
+				m_bobCycle += frameTime * speedToBobFactor * standSpeed;
+
+				if (speedMul < 0.1f)
+					m_bobCycle = min(m_bobCycle + frameTime, 1.0f);
+
+				if (m_bobCycle > 1.0f)
+					m_bobCycle -= 1.0f;
+
+				// Calculate bobbing movement
+				const Vec3 bobDir(sin_tpl(m_bobCycle * gf_PI2) * kBobWidth * speedMul, 0.0f, sin_tpl(m_bobCycle * gf_PI * 4.0f) * kBobHeight * speedMul);
+
+				Vec3 targetOffset = bobDir;
+
+				// Scale bobbing intensity
+				float headBobScale = min(1.0f, speed / standSpeed);
+				targetOffset *= 2.0f * headBod * headBobScale;
+
+				// Smooth transitions
+				Interpolate(m_bobOffset, targetOffset, 3.95f, frameTime);
+			}
+
+			// Apply additive bobbing rotation
+			const Quat bobRotation(Ang3(m_bobOffset.z, m_bobOffset.x, m_bobOffset.x));
+
+			Matrix33 currentRotation;
+			localTransform.GetRotation33(currentRotation);
+			currentRotation *= Matrix33(bobRotation);
+			localTransform.SetRotation33(currentRotation);
 		}
 		else
 		{
@@ -1121,6 +1234,16 @@ bool CPlayerComponent::GetActionMapsFromProfile()
 void CPlayerComponent::Jump()
 {
 	m_pCharacterController->AddVelocity(Vec3(0, 0, -m_pCharacterController->GetVelocity().z + m_jumpHeight));
+}
+
+void CPlayerComponent::Land()
+{
+	//CryLogAlways("PLAYER LANDED");
+
+	if (Schematyc::IObject* const pSchematycObject = m_pEntity->GetSchematycObject())
+	{
+		m_pEntity->GetSchematycObject()->ProcessSignal(SLanded(), GetGUID());
+	}
 }
 
 void CPlayerComponent::Reload()
@@ -1919,7 +2042,7 @@ void CPlayerComponent::Revive(const Matrix34& transform)
 	m_averagedHorizontalAngularVelocity.Reset();
 
 	m_bIsThirdPersonCamera = false;
-	m_currentMoveSpeed = m_moveSpeedWalking;
+	m_targetMoveSpeed = m_moveSpeedWalking;
 	m_currentBaseViewHeight = m_baseViewHeight;
 
 	flyMode = 0;
