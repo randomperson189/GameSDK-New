@@ -1017,7 +1017,7 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 			localTransform.SetTranslation(finalOffset);
 
 			// Apply additive camera animation
-			/*if (ICharacterInstance *pCharacter = m_pAnimationComponent1P->GetCharacter())
+			if (ICharacterInstance *pCharacter = m_pAnimationComponent1P->GetCharacter())
 			{
 				const QuatT& animatedTransform = pCharacter->GetISkeletonPose()->GetAbsJointByID(m_cameraJointId1P);
 				const QuatT& referenceTransform = pCharacter->GetIDefaultSkeleton().GetDefaultAbsJointByID(m_cameraJointId1P);
@@ -1041,7 +1041,7 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 
 				// Write rotation back into the transform
 				localTransform.SetRotation33(currentRotation);
-			}*/
+			}
 
 			// Apply view bobbing
 			if (!m_pCharacterController->IsOnGround())
@@ -1051,6 +1051,7 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 			}
 			else
 			{
+				const Vec3 velocity = m_pCharacterController->GetVelocity();
 				const float speed = m_pCharacterController->GetVelocity().GetLength2D();
 				const float standSpeed = m_moveSpeedWalking;
 
@@ -1061,24 +1062,33 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 
 				// Bob settings
 				constexpr float headBod = 0.1f;
-				float speedToBobFactor = g_pGameCVars->cl_speedToBobFactor;
-				float bobSprintMultiplier = g_pGameCVars->cl_bobSprintMultiplier;
+				constexpr float headBobLimit = 1.5f;
 
-				const float sprintMultiplier = sprinting ? bobSprintMultiplier : 1.0f;
+				const float sprintMultiplier = sprinting ? g_pGameCVars->cl_bobSprintMultiplier : 1.0f;
+
+				// Calculate normalized velocity
+				Vec3 vSpeed = velocity / standSpeed;
+
+				const float vSpeedLength = vSpeed.GetLength();
+				if (vSpeedLength > 1.5f)
+					vSpeed = vSpeed / vSpeedLength * 1.5f;
 
 				// Calculate speed multiplier
 				float speedMul = speed / standSpeed * 1.1f;
 				speedMul = min(1.5f, speedMul);
 
+				// Calculate vertical speed influence
+				const float verticalSpeed = SATURATE(abs(vSpeed.z));
+
 				// Calculate bobbing dimensions
-				const float bobWidth = g_pGameCVars->cl_bobWidth * sprintMultiplier;
-				const float bobHeight = g_pGameCVars->cl_bobHeight * sprintMultiplier;
+				const float bobWidth = g_pGameCVars->cl_bobWidth * sprintMultiplier * (1.0f - verticalSpeed);
+				const float bobHeight = min(g_pGameCVars->cl_bobHeight * sprintMultiplier * (verticalSpeed * g_pGameCVars->cl_bobVerticalMultiplier + 1.0f), g_pGameCVars->cl_bobMaxHeight);
 
 				const float kBobWidth = bobWidth * speedMul;
 				const float kBobHeight = bobHeight * speedMul;
 
-				// Advance bob cycle using maximum movement speed
-				m_bobCycle += frameTime * speedToBobFactor * standSpeed;
+				// Advance bob cycle
+				m_bobCycle += frameTime * g_pGameCVars->cl_speedToBobFactor * standSpeed;
 
 				if (speedMul < 0.1f)
 					m_bobCycle = min(m_bobCycle + frameTime, 1.0f);
@@ -1087,16 +1097,41 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 					m_bobCycle -= 1.0f;
 
 				// Calculate bobbing movement
-				const Vec3 bobDir(sin_tpl(m_bobCycle * gf_PI2) * kBobWidth * speedMul, 0.0f, sin_tpl(m_bobCycle * gf_PI * 4.0f) * kBobHeight * speedMul);
+				Vec3 bobDir(sin_tpl(m_bobCycle * gf_PI2) * kBobWidth * speedMul, 0.0f, sin_tpl(m_bobCycle * gf_PI * 4.0f) * kBobHeight * speedMul);
 
+				// Apply horizontal strafing influence
+				if (speedMul > 0.01f)
+				{
+					Matrix33 cameraRot = CCamera::CreateOrientationYPR(ypr);
+					const Vec3 viewRight = cameraRot.GetColumn0();
+
+					const float dot = viewRight * vSpeed;
+					bobDir.x -= dot * g_pGameCVars->cl_strafeHorzScale;
+				}
+
+				// Apply downward movement offset
 				Vec3 targetOffset = bobDir;
+				targetOffset -= m_pEntity->GetWorldTM().GetColumn2() * 0.035f * speedMul;
 
-				// Scale bobbing intensity
-				float headBobScale = min(1.0f, speed / standSpeed);
+				// Scale overall bobbing intensity
+				float headBobScale = 1.0f;
+
+				if (standSpeed * standSpeed > 0.001f)
+					headBobScale = min(1.0f, speed / standSpeed);
+
 				targetOffset *= 2.0f * headBod * headBobScale;
 
 				// Smooth transitions
 				Interpolate(m_bobOffset, targetOffset, 3.95f, frameTime);
+			}
+
+			// Clamp maximum bobbing rotation offset
+			const float bobLenSq = m_bobOffset.GetLengthSquared();
+
+			if (bobLenSq > 1.5f * 1.5f)
+			{
+				const float bobLen = sqrt_tpl(bobLenSq);
+				m_bobOffset *= 1.5f / bobLen;
 			}
 
 			// Apply additive bobbing rotation
