@@ -1016,8 +1016,9 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 			Vec3 finalOffset = Vec3(0, 0, m_currentBaseViewHeight) + (localTransform.GetColumn2() * m_torsoViewHeight);
 			localTransform.SetTranslation(finalOffset);
 
-			// Apply additive camera animation
-			if (ICharacterInstance *pCharacter = m_pAnimationComponent1P->GetCharacter())
+			// Apply additive camera animation (disabled for now)
+			// TODO: Add intensity blend value to make it more smooth and controllable
+			/*if (ICharacterInstance *pCharacter = m_pAnimationComponent1P->GetCharacter())
 			{
 				const QuatT& animatedTransform = pCharacter->GetISkeletonPose()->GetAbsJointByID(m_cameraJointId1P);
 				const QuatT& referenceTransform = pCharacter->GetIDefaultSkeleton().GetDefaultAbsJointByID(m_cameraJointId1P);
@@ -1041,7 +1042,7 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 
 				// Write rotation back into the transform
 				localTransform.SetRotation33(currentRotation);
-			}
+			}*/
 
 			// Apply view bobbing
 			if (!m_pCharacterController->IsOnGround())
