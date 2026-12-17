@@ -1,6 +1,7 @@
 #include "Weapon.h"
 #include "WeaponBehavior.h"
 #include <DefaultComponents/Input/InputComponent.h>
+#include <CryParticleSystem/ParticleParams.h>
 
 namespace
 {
@@ -152,8 +153,12 @@ void CWeaponComponent::Initialize()
 	// Setup legacy PFX1 emitters
 	if (IParticleEffect* pEffect1P = gEnv->pParticleManager->FindEffect("weapon_fx.pistol.muzzle_flash.muzzle_flash_fp", "1PMF"))
 	{
-		m_pPFX1MuzzleFlashEmitter1P = m_pEntity->GetParticleEmitter(m_pEntity->LoadParticleEmitter(-1, pEffect1P));
+		ParticleParams params;
+		SpawnParams sparams;
+
+		m_pPFX1MuzzleFlashEmitter1P = gEnv->p3DEngine->GetParticleManager()->CreateEmitter(Vec3(0, 0, 0), params, &sparams);
 		m_pPFX1MuzzleFlashEmitter1P->SetEffect(pEffect1P);
+		m_pPFX1MuzzleFlashEmitter1P->SetLocation(QuatTS(m_pEntity->GetWorldTM()));
 	}
 	if (IParticleEffect* pEffect3P = gEnv->pParticleManager->FindEffect("weapon_fx.pistol.muzzle_flash.muzzle_flash_tp", "3PMF"))
 	{
@@ -184,6 +189,29 @@ void CWeaponComponent::ProcessEvent(const SEntityEvent& event)
 
 		}
 		break;
+		}
+	}
+	break;
+	case Cry::Entity::EEvent::Update:
+	{
+		// Set 1P emitter location to the weapon's muzzleflash attachment
+		if (m_pAnimationComponent)
+		{
+			if (ICharacterInstance* pCharInstance = m_pAnimationComponent->GetCharacter())
+			{
+				if (IAttachmentManager* pAttachmentMgr = pCharInstance->GetIAttachmentManager())
+				{
+					if (IAttachment* pMuzzleAttachment = pAttachmentMgr->GetInterfaceByName(MuzzleFlashAttachment1P.c_str()))
+					{
+						if (m_pPFX1MuzzleFlashEmitter1P)
+						{
+							QuatTS muzzleTM = pMuzzleAttachment->GetAttWorldAbsolute();
+
+							m_pPFX1MuzzleFlashEmitter1P->SetLocation(muzzleTM);
+						}
+					}
+				}
+			}
 		}
 	}
 	break;
@@ -268,7 +296,7 @@ void CWeaponComponent::DoLegacyPFX1MuzzleFlash()
 								{
 									QuatTS muzzleTM = pMuzzleAttachment->GetAttWorldAbsolute();
 
-									m_pPFX1MuzzleFlashEmitter1P->EmitParticle(nullptr, nullptr, &muzzleTM);
+									m_pPFX1MuzzleFlashEmitter1P->EmitParticle(nullptr, nullptr);
 								}
 							}
 						}
