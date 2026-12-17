@@ -294,6 +294,8 @@ void CPlayerComponent::Initialize()
 
 void CPlayerComponent::InitializeLocalPlayer()
 {
+	m_bIsThirdPersonCamera = false;
+
 	// Set the playermodel to always update when out of view
 	if (ICharacterInstance* pCharacter = m_pAnimationComponent3P->GetCharacter())
 	{
@@ -2070,7 +2072,11 @@ void CPlayerComponent::Revive(const Matrix34& transform)
 	m_horizontalAngularVelocity = 0.0f;
 	m_averagedHorizontalAngularVelocity.Reset();
 
-	m_bIsThirdPersonCamera = false;
+	if (IsLocalClient())
+	{
+		m_bIsThirdPersonCamera = false;
+	}
+
 	m_targetMoveSpeed = m_moveSpeedWalking;
 	m_currentBaseViewHeight = m_baseViewHeight;
 

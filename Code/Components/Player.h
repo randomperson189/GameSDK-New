@@ -324,7 +324,7 @@ protected:
 	Vec3 m_bobOffset = Vec3(ZERO);
 
 public:
-	bool m_bIsThirdPersonCamera = false;
+	bool m_bIsThirdPersonCamera = true;
 protected:
 	bool m_bCrouching = false;
 

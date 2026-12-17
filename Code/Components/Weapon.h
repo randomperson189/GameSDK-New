@@ -59,10 +59,9 @@ public:
 	void SetShadowsOnly(bool shadowOnly);
 	void SetMaterialOpacity(IStatObj* obj, int materialIndex, float opacity);
 
-	void DoMuzzleFlash(Schematyc::ParticleEffectName effectName);
-	void DoLegacyPFX1MuzzleFlash();
-
 	void SetMuzzleFlashOffset3P(CryTransform::CTransform transform) { MuzzleFlashOffset3P = transform; }
+
+	bool IsOwnerThirdPerson();
 
 	void QueueFragmentOnScopes(Schematyc::CSharedString fragment, bool trumpPreviousFragment);
 
@@ -121,10 +120,6 @@ protected:
 	CItemComponent* m_pItemComponent = nullptr;
 	Cry::DefaultComponents::CStaticMeshComponent* m_pMeshComponent = nullptr;
 	Cry::DefaultComponents::CAdvancedAnimationComponent* m_pAnimationComponent = nullptr;
-
-	// PFX1 particle emitters
-	IParticleEmitter* m_pPFX1MuzzleFlashEmitter1P;
-	IParticleEmitter* m_pPFX1MuzzleFlashEmitter3P;
 
 	Schematyc::CSharedString PFX1MuzzleFlashEffect1P;
 	Schematyc::CSharedString MuzzleFlashAttachment1P;
