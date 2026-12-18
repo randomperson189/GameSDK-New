@@ -130,6 +130,7 @@ void CParticleHelperComponent::CreateLegacyParticleOneShot(Schematyc::CSharedStr
 			{
 				if (CKillTimerComponent* pKillTimer = pEntity->CreateComponent<CKillTimerComponent>())
 				{
+					pKillTimer->parentEntity = pParentEntity->GetId();
 					pKillTimer->SetTimer(1, killTime * 1000);
 
 					ParticleParams params;
@@ -144,7 +145,7 @@ void CParticleHelperComponent::CreateLegacyParticleOneShot(Schematyc::CSharedStr
 
 						// Array to store all components of this type
 						DynArray<IEntityComponent*> components;
-						m_pEntity->GetComponentsByTypeId("{3CD5DDC5-EE15-437F-A997-79C2391537FE}"_cry_guid, components);
+						pParentEntity->GetComponentsByTypeId("{3CD5DDC5-EE15-437F-A997-79C2391537FE}"_cry_guid, components);
 
 						// Try to do attachment positioning first
 						if (Cry::DefaultComponents::CAdvancedAnimationComponent* animationComponent = static_cast<Cry::DefaultComponents::CAdvancedAnimationComponent*>(components[animComponentIndex]))

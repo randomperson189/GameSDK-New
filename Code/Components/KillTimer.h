@@ -32,7 +32,7 @@ public:
 	// ~IEntityComponent
 
 	//CryTransform::CTransform offset;
-	//EntityId parentEntity;
+	EntityId parentEntity;
 	Cry::DefaultComponents::CAdvancedAnimationComponent* animComponent;
 	Schematyc::CSharedString attachmentName;
 

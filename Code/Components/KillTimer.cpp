@@ -47,15 +47,18 @@ void CKillTimerComponent::ProcessEvent(const SEntityEvent& event)
 	{
 	case Cry::Entity::EEvent::Update:
 	{
-		if (animComponent)
+		if (gEnv->pEntitySystem->GetEntity(parentEntity))
 		{
-			if (ICharacterInstance* pCharInstance = animComponent->GetCharacter())
+			if (animComponent)
 			{
-				if (IAttachmentManager* pAttachmentMgr = pCharInstance->GetIAttachmentManager())
+				if (ICharacterInstance* pCharInstance = animComponent->GetCharacter())
 				{
-					if (IAttachment* pAttachment = pAttachmentMgr->GetInterfaceByName(attachmentName.c_str()))
+					if (IAttachmentManager* pAttachmentMgr = pCharInstance->GetIAttachmentManager())
 					{
-						m_pEntity->SetWorldTM(Matrix34(pAttachment->GetAttWorldAbsolute()));
+						if (IAttachment* pAttachment = pAttachmentMgr->GetInterfaceByName(attachmentName.c_str()))
+						{
+							m_pEntity->SetWorldTM(Matrix34(pAttachment->GetAttWorldAbsolute()));
+						}
 					}
 				}
 			}
@@ -77,6 +80,12 @@ void CKillTimerComponent::ProcessEvent(const SEntityEvent& event)
 		}
 		break;
 		}
+	}
+	break;
+	case Cry::Entity::EEvent::Remove:
+	{
+		if (PFX1Emitter)
+			PFX1Emitter->Kill();
 	}
 	break;
 	}
