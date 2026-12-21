@@ -11,7 +11,7 @@
       <nodes>
        <element key="8f61e7f2-95c8-42a1-8d8f-fe0756349af7" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="8f61e7f2-95c8-42a1-8d8f-fe0756349af7" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
-         <pos x="107.22223" y="118.83336"/>
+         <pos x="107" y="118"/>
          <functionId domain="Env" guid="e12f467b-7380-4eaa-a642-0300462643b2"/>
          <inputs>
           <element value="Rifle">
@@ -22,7 +22,7 @@
        </element>
        <element key="e7aa726c-75ce-46ce-862f-96f67367670f" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="e7aa726c-75ce-46ce-862f-96f67367670f" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
-         <pos x="108.22223" y="-33.16666"/>
+         <pos x="108" y="-33"/>
          <functionId domain="Env" guid="92a2650a-0917-45d0-aab1-50180c4facd7"/>
          <inputs>
           <element value="Objects/weapons/rifle/rifle_tp.cgf">
@@ -33,7 +33,7 @@
        </element>
        <element key="18fea54b-59cb-46df-b62d-9fcf7ad933fe" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="18fea54b-59cb-46df-b62d-9fcf7ad933fe" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
-         <pos x="105.22223" y="345.83344"/>
+         <pos x="105" y="345"/>
          <functionId domain="Env" guid="3b1864ec-427a-4e58-b5a1-c6adb3540746"/>
          <inputs>
           <element value="rifle">
@@ -44,7 +44,7 @@
        </element>
        <element key="b79f3909-2152-4724-933d-8c6a50b1c028" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="b79f3909-2152-4724-933d-8c6a50b1c028" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
-         <pos x="108.22223" y="43.833324"/>
+         <pos x="108" y="43"/>
          <functionId domain="Env" guid="029f2e59-04b7-4388-864d-c5f1b84217aa"/>
          <inputs>
           <element value="Objects/weapons/rifle/rifle_fp.cdf">
@@ -55,7 +55,7 @@
        </element>
        <element key="d477a94b-cb0e-4ae6-b9da-bb86cb484447" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="d477a94b-cb0e-4ae6-b9da-bb86cb484447" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
-         <pos x="105.22223" y="269.8334"/>
+         <pos x="105" y="269"/>
          <functionId domain="Env" guid="9b3d2f78-4b00-438c-830d-7626e471554f"/>
          <inputs>
           <element value="Animations/Mannequin/ADB/rifleWeaponAnims.adb">
@@ -66,7 +66,7 @@
        </element>
        <element key="f2a7a93c-e35d-4bb4-b3c4-14e932f472bf" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="f2a7a93c-e35d-4bb4-b3c4-14e932f472bf" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
-         <pos x="106.22223" y="194.8334"/>
+         <pos x="106" y="194"/>
          <functionId domain="Env" guid="bbeb37a5-138a-44fb-b86f-bbe7df6efcb2"/>
          <inputs>
           <element value="SDKRifle">
@@ -77,7 +77,7 @@
        </element>
        <element key="28f1677f-6eb4-4bfb-bdc4-6f376c1987c3" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="28f1677f-6eb4-4bfb-bdc4-6f376c1987c3" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
-         <pos x="102.22223" y="420.83344"/>
+         <pos x="104" y="420"/>
          <functionId domain="Env" guid="0b235a0d-d65b-4319-a978-0c8b4e9a3e46"/>
          <inputs>
           <element>
@@ -88,6 +88,32 @@
                             <element element="0"/>
                             <element element="0.75"/>
                             <element element="0"/>
+                          </position>
+                        </translation>
+                        <rotation x="0" y="-0" z="0"/>
+                        <scale>
+                          <element element="1"/>
+                          <element element="1"/>
+                          <element element="1"/>
+                        </scale>
+           </value>
+          </element>
+         </inputs>
+        </value>
+       </element>
+       <element key="7dfc458b-9508-4e0e-9dd5-629ebc0b1c80" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="7dfc458b-9508-4e0e-9dd5-629ebc0b1c80" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
+         <pos x="104" y="497"/>
+         <functionId domain="Env" guid="dd46c5fd-ca92-4d0e-9ace-4f888b374b43"/>
+         <inputs>
+          <element>
+           <key type="UInt32" value="1868981875"/>
+           <value>
+                        <translation>
+                          <position>
+                            <element element="-0.0535"/>
+                            <element element="-0.079999998"/>
+                            <element element="-0.012"/>
                           </position>
                         </translation>
                         <rotation x="0" y="-0" z="0"/>
@@ -133,6 +159,10 @@
         <dstInputId type="Idx" value="0"/>
        </element>
        <element srcNodeGUID="104e1017-41d2-4f18-9b19-c2b2e726b474" dstNodeGUID="e7aa726c-75ce-46ce-862f-96f67367670f">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="28f1677f-6eb4-4bfb-bdc4-6f376c1987c3" dstNodeGUID="7dfc458b-9508-4e0e-9dd5-629ebc0b1c80">
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="Idx" value="0"/>
        </element>

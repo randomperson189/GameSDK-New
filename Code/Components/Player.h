@@ -390,6 +390,8 @@ protected:
 
 	bool m_bHasLanded = true;
 
+	CryTransform::CTransform m_pCurrentFPOffset;
+
 	/*float fromValue = 0.0f;
 	float toValue = 100.0f;
 
@@ -460,6 +462,9 @@ public:
 	void Ragdollize();
 	void SetCharacterThirdPerson(bool thirdperson);
 	void SetFOV(CryTransform::CAngle angle);
+
+	CryTransform::CTransform GetCurrentFPOffset() { return m_pCurrentFPOffset; };
+	void SetCurrentFPOffset(CryTransform::CTransform transform) { m_pCurrentFPOffset = transform; };
 
 	struct SInitializeLocalPlayer
 	{

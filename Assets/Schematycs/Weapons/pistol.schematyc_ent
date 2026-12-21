@@ -106,6 +106,32 @@
          </inputs>
         </value>
        </element>
+       <element key="07077c45-7995-4f42-9545-70dc4e0f96a1" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
+        <value guid="07077c45-7995-4f42-9545-70dc4e0f96a1" objectGUID="a997f380-fa5d-4498-8712-f39e53184c63">
+         <pos x="91" y="499"/>
+         <functionId domain="Env" guid="a6571758-9982-4b8f-8ee9-18650f067906"/>
+         <inputs>
+          <element>
+           <key type="UInt32" value="1868981875"/>
+           <value>
+                        <translation>
+                          <position>
+                            <element element="0.015"/>
+                            <element element="0"/>
+                            <element element="-0.02"/>
+                          </position>
+                        </translation>
+                        <rotation x="0" y="-0" z="0"/>
+                        <scale>
+                          <element element="1"/>
+                          <element element="1"/>
+                          <element element="1"/>
+                        </scale>
+           </value>
+          </element>
+         </inputs>
+        </value>
+       </element>
       </nodes>
       <links>
        <element srcNodeGUID="be588ea4-72ef-437a-95f2-97280eab207e" dstNodeGUID="48425a4e-f544-4770-a15f-cb4050fe2dc2">
@@ -133,6 +159,10 @@
         <dstInputId type="Idx" value="0"/>
        </element>
        <element srcNodeGUID="8e43b95e-823a-4074-80f6-925c7e91b527" dstNodeGUID="7b314fbd-47cf-4241-95a2-664e422098f3">
+        <srcOutputId type="Idx" value="0"/>
+        <dstInputId type="Idx" value="0"/>
+       </element>
+       <element srcNodeGUID="7b314fbd-47cf-4241-95a2-664e422098f3" dstNodeGUID="07077c45-7995-4f42-9545-70dc4e0f96a1">
         <srcOutputId type="Idx" value="0"/>
         <dstInputId type="Idx" value="0"/>
        </element>

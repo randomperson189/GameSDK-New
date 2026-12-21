@@ -145,6 +145,34 @@
     <extensions />
     <children />
    </element>
+   <element elementType="Signal" guid="24f7044a-2f6c-4a80-93d5-62bef884ce32" name="PlayerLibrary SetCurrentFPOffset" Schematyc::EMPEnv="clientserver">
+    <inputs>
+     <element guid="0155ea56-c256-4fd4-872e-4b830eb66de9" name="Offset">
+      <typeId domain="Env" guid="a19ff444-7d11-49ea-80ea-5b629c44f588"/>
+      <value>
+       <translation>
+        <position>
+         <element element="0"/>
+         <element element="0"/>
+         <element element="0"/>
+        </position>
+       </translation>
+       <rotation x="0" y="-0" z="0"/>
+       <scale>
+        <element element="1"/>
+        <element element="1"/>
+        <element element="1"/>
+       </scale>
+      </value>
+     </element>
+     <element guid="01f45410-6fdf-46bd-a86c-089f44eac8e5" name="Transition Speed" value="0">
+      <typeId domain="Env" guid="03d99d5a-cf2c-4f8a-8489-7da5b515c202"/>
+     </element>
+    </inputs>
+    <userDocumentation author="User" description=""/>
+    <extensions />
+    <children />
+   </element>
   </children>
  </root>
 </CrySchematyc>

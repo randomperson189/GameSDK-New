@@ -36,6 +36,8 @@ public:
 		desc.AddMember(&CWeaponComponent::m_pAnimCodeName, 'acn', "AnimCodeName", "Animation Code Name", "Weapon name in animation code (e.g. Mannequin tags and fragments)", "Weapon Code Name");
 		desc.AddMember(&CWeaponComponent::m_pWeaponType, 'wpt', "WeaponType", "Weapon Type", "Weapon type in animation code (e.g. AimPose)", "Weapon Type");
 		desc.AddMember(&CWeaponComponent::m_pDamage, 'dmg', "Damage", "Damage", "Damage of the weapon", 5);
+		desc.AddMember(&CWeaponComponent::m_pFPOffset, 'fpof', "FPOffset", "FP Offset", "Offset of the weapon in first person", CryTransform::CTransform());
+		desc.AddMember(&CWeaponComponent::m_pFPOffsetAiming, 'fpoa', "FPOffsetAiming", "FP Offset Aiming", "Offset of the weapon in first person when aiming", CryTransform::CTransform());
 		desc.AddMember(&CWeaponComponent::PFX1MuzzleFlashEffect1P, 'mf1', "PFX1MuzzleFlashEffect1P", "Muzzle Flash Effect 1P (PFX1)", "Legacy PFX1 muzzle flash effect in firstperson", "weapon_fx.pistol.muzzle_flash.muzzle_flash_fp");
 		desc.AddMember(&CWeaponComponent::MuzzleFlashAttachment1P, 'ma1', "MuzzleFlashAttachment1P", "Muzzle Flash Attachment 1P", "Attachment for muzzle flash effect in firstperson", "muzzleflash_effect");
 		desc.AddMember(&CWeaponComponent::PFX1MuzzleFlashEffect3P, 'mf3', "PFX1MuzzleFlashEffect3P", "Muzzle Flash Effect 3P (PFX1)", "Legacy PFX1 muzzle flash effect in thirdperson", "weapon_fx.pistol.muzzle_flash.muzzle_flash_tp");
@@ -51,10 +53,12 @@ public:
 	void SetAnimationMesh(Schematyc::CharacterFileName FilePath);
 	//void SetMeshTransform(CryTransform::CTransform transform);
 
-	void SetDisplayName(Schematyc::CSharedString name);
-	void SetWeaponType(Schematyc::CSharedString name);
-	void SetAnimationCodeName(Schematyc::CSharedString name);
+	void SetDisplayName(Schematyc::CSharedString name) { m_pDisplayName = name; };
+	void SetWeaponType(Schematyc::CSharedString name) { m_pWeaponType = name; };
+	void SetAnimationCodeName(Schematyc::CSharedString name) { m_pAnimCodeName = name; };
 	void SetAnimationDatabase(Schematyc::MannequinAnimationDatabasePath FilePath);
+	void SetWeaponFPOffset(CryTransform::CTransform offset) { m_pFPOffset = offset; };
+	void SetWeaponFPOffsetAiming(CryTransform::CTransform offset) { m_pFPOffsetAiming = offset; };
 
 	void SetShadowsOnly(bool shadowOnly);
 	void SetMaterialOpacity(IStatObj* obj, int materialIndex, float opacity);
@@ -68,6 +72,9 @@ public:
 	Schematyc::CSharedString m_pDisplayName;
 	Schematyc::CSharedString m_pAnimCodeName;
 	Schematyc::CSharedString m_pWeaponType;
+
+	CryTransform::CTransform m_pFPOffset;
+	CryTransform::CTransform m_pFPOffsetAiming;
 
 	void AttachToHand();
 	void AttachToBack();

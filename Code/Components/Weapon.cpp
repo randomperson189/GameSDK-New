@@ -54,6 +54,18 @@ namespace
 				pFunction->SetFlags({ Schematyc::EEnvFunctionFlags::Construction });
 				componentScope.Register(pFunction);
 			}
+			{
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CWeaponComponent::SetWeaponFPOffset, "{A6571758-9982-4B8F-8EE9-18650F067906}"_cry_guid, "SetWeaponFPOffset");
+				pFunction->BindInput(1, 'offs', "Offset", "Offset");
+				pFunction->SetFlags({ Schematyc::EEnvFunctionFlags::Construction });
+				componentScope.Register(pFunction);
+			}
+			{
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CWeaponComponent::SetWeaponFPOffsetAiming, "{DD46C5FD-CA92-4D0E-9ACE-4F888B374B43}"_cry_guid, "SetWeaponFPOffsetAiming");
+				pFunction->BindInput(1, 'offs', "Offset", "Offset");
+				pFunction->SetFlags({ Schematyc::EEnvFunctionFlags::Construction });
+				componentScope.Register(pFunction);
+			}
 
 			{
 				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CWeaponComponent::QueueFragmentOnScopes, "{2AF3E2BA-93E9-423C-A6C9-73909BF9CDF6}"_cry_guid, "QueueFragmentOnScopes");
@@ -496,21 +508,6 @@ void CWeaponComponent::SetAnimationMesh(Schematyc::CharacterFileName FilePath)
 		meshComponent->SetTransformMatrix(transform.ToMatrix34());
 	}
 }*/
-
-void CWeaponComponent::SetDisplayName(Schematyc::CSharedString name)
-{
-	m_pDisplayName = name;
-}
-
-void CWeaponComponent::SetWeaponType(Schematyc::CSharedString name)
-{
-	m_pWeaponType = name;
-}
-
-void CWeaponComponent::SetAnimationCodeName(Schematyc::CSharedString name)
-{
-	m_pAnimCodeName = name;
-}
 
 void CWeaponComponent::SetAnimationDatabase(Schematyc::MannequinAnimationDatabasePath FilePath)
 {

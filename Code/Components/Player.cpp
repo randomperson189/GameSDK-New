@@ -185,6 +185,17 @@ namespace
 				componentScope.Register(pFunction);
 			}
 
+			{
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::GetCurrentFPOffset, "{DEC48A5F-55DF-4098-AB48-804F154D4912}"_cry_guid, "GetCurrentFPOffset");
+				pFunction->BindOutput(0, 'offs', "Offset", "Offset");
+				componentScope.Register(pFunction);
+			}
+			{
+				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::SetCurrentFPOffset, "{F803D936-61AF-405D-9E47-210D834F30CC}"_cry_guid, "SetCurrentFPOffset");
+				pFunction->BindInput(1, 'offs', "Offset", "Offset");
+				componentScope.Register(pFunction);
+			}
+
 			// These are here just for reference since you can get reflected component variables in Schematyc by default
 			/*{
 				auto pFunction = SCHEMATYC_MAKE_ENV_FUNCTION(&CPlayerComponent::GetMoveSpeed, "{0761CED9-067F-4C04-8E7F-170E0F5CFE66}"_cry_guid, "GetMoveSpeed");
@@ -1204,9 +1215,12 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 			// Rotate the camera bone offset into its new orientation
 			Vec3 rotatedOffset = meshQuat * camBone.t;
 
+			// Add FP offset
+			QuatT FPOffset = m_pCurrentFPOffset.ToQuatT();
+
 			Matrix34 tm = IDENTITY;
-			tm.SetRotation33(Matrix33(meshQuat));
-			tm.SetTranslation(cameraPos - rotatedOffset);
+			tm.SetRotation33(Matrix33(meshQuat * FPOffset.q));
+			tm.SetTranslation((cameraPos - rotatedOffset) + (meshQuat * FPOffset.t));
 
 			m_pAnimationComponent1P->SetTransformMatrix(tm);
 		}
