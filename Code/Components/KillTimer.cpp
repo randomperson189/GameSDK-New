@@ -65,9 +65,7 @@ void CKillTimerComponent::ProcessEvent(const SEntityEvent& event)
 		}
 
 		if (PFX1Emitter)
-		{
 			PFX1Emitter->SetLocation(QuatTS(m_pEntity->GetWorldTM()));
-		}
 	}
 	break;
 	case Cry::Entity::EEvent::TimerExpired:
@@ -85,7 +83,17 @@ void CKillTimerComponent::ProcessEvent(const SEntityEvent& event)
 	case Cry::Entity::EEvent::Remove:
 	{
 		if (PFX1Emitter)
-			PFX1Emitter->Kill();
+		{
+			if (gEnv->IsEditor())
+			{
+				if (gEnv->IsEditorGameMode())
+					PFX1Emitter->Kill();
+			}
+			else
+			{
+				PFX1Emitter->Kill();
+			}
+		}
 	}
 	break;
 	}
