@@ -302,8 +302,8 @@ protected:
 	TagID m_rotateTagId;
 
 	CEnumFlags<EInputFlag> m_inputFlags;
-	Vec2 m_mouseDeltaRotation;
-	Vec2 m_controllerDeltaRotation;
+	Vec2 m_mouseDeltaRotation = ZERO;
+	Vec2 m_controllerDeltaRotation = ZERO;
 	MovingAverage<Vec2, 10> m_mouseDeltaSmoothingFilter;
 
 	float m_rotationSpeedMouse = 0.0015f;
@@ -361,8 +361,8 @@ protected:
 
 	std::vector<std::string> m_pSubTags;
 
-	Quat m_lookOrientation; //!< Should translate to head orientation in the future
-	Quat m_additiveLookOrientation;
+	Quat m_lookOrientation = IDENTITY; //!< Should translate to head orientation in the future
+	Quat m_additiveLookOrientation = IDENTITY;
 	float m_horizontalAngularVelocity;
 	MovingAverage<float, 10> m_averagedHorizontalAngularVelocity;
 
