@@ -1019,6 +1019,15 @@ void CPlayerComponent::UpdateCamera(float frameTime)
 	Matrix34 localTransform = IDENTITY;
 	localTransform.SetRotation33((Matrix33(m_pEntity->GetWorldRotation().GetInverted()) * CCamera::CreateOrientationYPR(ypr)) * Matrix33(m_additiveLookOrientation));
 
+	/** Alternate yaw relative leaning angle
+	// Extract the yaw-only and pitch-only orientations
+	Matrix33 yawOrientation = CCamera::CreateOrientationYPR(Ang3(ypr.x, 0.0f, 0.0f));
+	Matrix33 pitchOrientation = CCamera::CreateOrientationYPR(Ang3(0.0f, ypr.y, 0.0f));
+
+	// Apply lean between yaw and pitch
+	localTransform.SetRotation33(Matrix33(m_pEntity->GetWorldRotation().GetInverted()) *yawOrientation *Matrix33(m_additiveLookOrientation) *pitchOrientation);
+	*/
+
 	float viewOffsetForward;
 	float viewOffsetUp;
 

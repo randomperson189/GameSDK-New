@@ -450,7 +450,7 @@
        </element>
        <element key="9396369b-f80b-4852-a724-cce131d635aa" typeGUID="1bcfd811-b8b7-4032-a90c-311dfa4454c6">
         <value guid="9396369b-f80b-4852-a724-cce131d635aa" objectGUID="">
-         <pos x="810" y="1928"/>
+         <pos x="806" y="1926"/>
          <functionId domain="Env" guid="de75eb12-1ee1-47c9-bfa4-a662171d9880"/>
          <inputs>
           <element>
@@ -465,7 +465,7 @@
          <pos x="946" y="2096"/>
          <functionId domain="Env" guid="b04f428a-4408-4c3d-b73b-173a9738c857"/>
          <inputs>
-          <element value="7.5">
+          <element value="10">
            <key type="UInt32" value="97"/>
           </element>
           <element value="0">
@@ -1101,7 +1101,7 @@
        <element element="1.7495177"/>
       </position>
      </translation>
-     <rotation x="-3.0368023" y="-0.014108786" z="-0.012699596"/>
+     <rotation x="-3.0368021" y="-0.014108786" z="-0.012699595"/>
      <scale>
       <element element="1"/>
       <element element="1"/>
